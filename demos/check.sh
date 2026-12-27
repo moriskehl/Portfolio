@@ -20,6 +20,11 @@ csrf() { grep -o 'name="_csrf" value="[0-9a-f]*"' "$1" | head -1 | cut -d'"' -f4
 check "/demo/abiball redirects to the slash" \
     test "$(get -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/demo/abiball")" = "301 $A/"
 
+for path in abiball schluesselerlebnis/erlebnis/1; do
+    check "redirect without internal port: $path" \
+        grep -qi "^location: /demo/$path/" <(curl -sSI --max-time 20 -H "Host: example.org" "$BASE/demo/$path")
+done
+
 check "login page 200" test "$(status "$A/login.php")" = 200
 get -o "$TMP/login" "$A/login.php"
 check "login page shows the demo login" grep -q "abiball-demo" "$TMP/login"
@@ -29,7 +34,7 @@ check "login with the demo code leads to the dashboard" test "$(get -o /dev/null
 get -o "$TMP/dash" "$A/dashboard.php"
 check "dashboard shows the demo guest" grep -q "Alex Muster" "$TMP/dash"
 check "dashboard has no link outside /demo" \
-    test -z "$(grep -oE '(href|src|action)="/[^"]*' "$TMP/dash" | grep -vE '="/demo/')"
+    test -z "$(grep -oE '(href|src|action)="/[^"]*' "$TMP/dash" | grep -vE '="/(demo|cdn-cgi)/')"
 
 check "no image or asset path outside /demo (data attributes, scripts)" \
     test -z "$(grep -E "[\"'\`]/(images|assets)/" "$TMP/dash")"

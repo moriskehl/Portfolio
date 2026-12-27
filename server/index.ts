@@ -37,6 +37,9 @@ const proxyDemo: express.RequestHandler = (req, res) => {
       timeout: 10_000,
     },
     answer => {
+      // Apache puts its internal port into its own redirects (missing slash).
+      const { location } = answer.headers;
+      if (location) answer.headers.location = location.replace(/^https?:\/\/[^/]+(?=\/demo\/)/i, "");
       res.writeHead(answer.statusCode!, answer.headers);
       answer.pipe(res);
       answer.on("error", fail);
