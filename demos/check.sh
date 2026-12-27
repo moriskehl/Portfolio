@@ -20,9 +20,11 @@ csrf() { grep -o 'name="_csrf" value="[0-9a-f]*"' "$1" | head -1 | cut -d'"' -f4
 check "/demo/abiball redirects to the slash" \
     test "$(get -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/demo/abiball")" = "301 $A/"
 
+# A host without a port, as behind the TLS proxy. Public addresses already have one.
+case "$BASE" in https:*) host=() ;; *) host=(-H "Host: example.org") ;; esac
 for path in abiball schluesselerlebnis/erlebnis/1; do
     check "redirect without internal port: $path" \
-        grep -qi "^location: /demo/$path/" <(curl -sSI --max-time 20 -H "Host: example.org" "$BASE/demo/$path")
+        grep -qi "^location: /demo/$path/" <(curl -sSI --max-time 20 "${host[@]}" "$BASE/demo/$path")
 done
 
 check "login page 200" test "$(status "$A/login.php")" = 200
