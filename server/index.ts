@@ -1,10 +1,52 @@
 import express from "express";
-import { createServer } from "http";
+import { createServer, request } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const demoOrigin = new URL(process.env.DEMO_ORIGIN || "http://172.17.0.1:8099");
+
+// Forwards /demo/* to the demos container (see demos/).
+const proxyDemo: express.RequestHandler = (req, res) => {
+  // URL resolves dot segments, so nothing outside /demo can be requested.
+  const url = new URL(`http://localhost${req.originalUrl}`);
+  if (!/^\/demo(\/|$)/i.test(url.pathname)) {
+    res.status(404).send("Not found");
+    return;
+  }
+
+  const fail = () => {
+    if (res.headersSent) res.destroy();
+    else res.status(502).type("text").send("Demo derzeit nicht erreichbar.");
+  };
+  const upstream = request(
+    {
+      hostname: demoOrigin.hostname,
+      port: demoOrigin.port,
+      method: req.method,
+      path: url.pathname + url.search,
+      headers: {
+        ...req.headers,
+        connection: "close",
+        "x-forwarded-host": req.headers.host,
+        // A TLS proxy in front of this server already sets the header.
+        "x-forwarded-proto": req.headers["x-forwarded-proto"] || req.protocol,
+      },
+      timeout: 10_000,
+    },
+    answer => {
+      res.writeHead(answer.statusCode!, answer.headers);
+      answer.pipe(res);
+      answer.on("error", fail);
+    }
+  );
+  upstream.on("timeout", () => upstream.destroy(new Error("timeout")));
+  upstream.on("error", fail);
+  res.on("close", () => upstream.destroy());
+  req.pipe(upstream);
+};
 
 async function startServer() {
   const app = express();
@@ -16,6 +58,7 @@ async function startServer() {
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
 
+  app.use("/demo", proxyDemo);
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes

@@ -1,82 +1,43 @@
 import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
-import { AnimatePresence, motion } from "framer-motion";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
 import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import Projects from "./pages/Projects";
-import Resume from "./pages/Resume";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import Achievements from "./pages/Achievements";
+import Home from "./pages/Home";
 import Impressum from "./pages/Impressum";
 import NotFound from "./pages/NotFound";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-
-const pageVariants = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  exit:    { opacity: 0, y: -12 },
-};
-
-const pageTransition = {
-  duration: 0.35,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
+import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
 
 function Router() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    });
-
-    return () => window.cancelAnimationFrame(frame);
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
-  
+
   return (
-    <AnimatePresence
-      mode="wait"
-      onExitComplete={() => window.scrollTo({ top: 0 })}
-    >
-      <motion.div
-        key={location}
-        variants={pageVariants}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={pageTransition}
-        style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", overflowX: "hidden", width: "100%", position: "relative" }}
-      >
-        <Switch location={location}>
-          <Route path={"/"} component={Home} />
-          <Route path={"/cv"} component={Resume} />
-          <Route path={"/achievements"} component={Achievements} />
-          <Route path={"/projects"} component={Projects} />
-          <Route path={"/impressum"} component={Impressum} />
-          <Route path={"/404"} component={NotFound} />
-          <Route component={NotFound} />
-        </Switch>
-      </motion.div>
-    </AnimatePresence>
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/cv" component={Resume} />
+      <Route path="/achievements" component={Achievements} />
+      <Route path="/projects" component={Projects} />
+      <Route path="/impressum" component={Impressum} />
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark" switchable>
-        <TooltipProvider>
-          <Toaster />
-          <Navbar />
-          <Router />
-        </TooltipProvider>
+        <Navbar />
+        <Router />
       </ThemeProvider>
     </ErrorBoundary>
   );
 }
-
-export default App;

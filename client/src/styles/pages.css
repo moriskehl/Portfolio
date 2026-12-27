@@ -1,0 +1,421 @@
+.footer-stick {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-stick > footer {
+  margin-top: auto;
+}
+
+.projects-main,
+.results-main,
+.resume-main,
+.legal-main,
+.notfound-main {
+  padding-block: 7rem 6rem;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .projects-main,
+  .results-main,
+  .resume-main,
+  .legal-main,
+  .notfound-main {
+    padding-top: 9rem;
+  }
+}
+
+.projects-lead,
+.results-lead {
+  margin-top: 1.5rem;
+}
+
+/* Projects */
+
+.projects-item {
+  margin-top: 5rem;
+}
+
+.projects-lead + .projects-item {
+  margin-top: 4rem;
+}
+
+.projects-head {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.projects-head > div {
+  min-width: 0;
+}
+
+.projects-body {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.projects-desc {
+  max-width: 60ch;
+}
+
+.projects-muted {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.projects-body > .projects-muted {
+  margin-top: 0;
+}
+
+.projects-demo {
+  max-width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.projects-demo h3 {
+  font-size: 1.25rem;
+}
+
+.projects-demo dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.projects-demo dt {
+  color: var(--text-muted);
+}
+
+.projects-demo dd {
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+.projects-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .projects-item,
+  .projects-lead + .projects-item {
+    margin-top: 7rem;
+  }
+
+  .projects-head {
+    grid-template-columns: 2fr 3fr;
+    gap: 3rem;
+  }
+}
+
+/* Preview */
+
+.preview-poster {
+  display: block;
+  max-width: 20rem;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.preview-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview-frame {
+  margin-top: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-address {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.preview-switch button {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.preview-switch button[aria-pressed="true"] {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .preview-switch button:hover {
+    color: var(--text);
+  }
+}
+
+.preview-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1280 / 800;
+  overflow: hidden;
+}
+
+.preview-screen {
+  --view-width: 1280px;
+  --view-height: 800px;
+  grid-area: 1 / 1;
+  width: calc(var(--view-width) * var(--scale));
+  height: calc(var(--view-height) * var(--scale));
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--poster, none) center / cover;
+}
+
+.preview-mobile {
+  --view-width: 390px;
+  --view-height: 780px;
+}
+
+.preview-screen iframe {
+  width: var(--view-width);
+  height: var(--view-height);
+  max-width: none;
+  border: 0;
+  opacity: 0;
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+}
+
+.preview-screen iframe.preview-loaded {
+  opacity: 1;
+}
+
+/* The frame clips outlines outside the iframe, so draw it inside. */
+.preview-screen iframe:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Achievements */
+
+.results-list {
+  margin-top: 4rem;
+}
+
+.results-row {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.results-period {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.results-period-big {
+  font-size: 2.5rem;
+}
+
+.results-desc {
+  max-width: 60ch;
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+}
+
+.results-photo {
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: var(--radius-large);
+}
+
+@media (min-width: 768px) {
+  .results-row {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Resume */
+
+.resume-section {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.resume-entry {
+  display: grid;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.resume-org {
+  margin-top: 0.5rem;
+}
+
+.resume-period {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.resume-desc {
+  max-width: 60ch;
+  margin-top: 0.75rem;
+  color: var(--text-soft);
+}
+
+.resume-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.resume-skills h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.resume-skills li {
+  color: var(--text-soft);
+}
+
+@media (min-width: 1024px) {
+  .resume-section {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: 6rem;
+  }
+
+  .resume-section > h2 {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+    /* "Berufserfahrung" has to fit the 16rem column */
+    font-size: 2rem;
+  }
+
+  .resume-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+
+  .resume-entry > * {
+    grid-column: 1;
+  }
+
+  .resume-entry > .resume-period {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .resume-skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Impressum */
+
+.legal-main h2 {
+  margin-top: 3rem;
+  font-size: 1.25rem;
+}
+
+.legal-main p {
+  max-width: 65ch;
+  margin-top: 1rem;
+  color: var(--text-soft);
+}
+
+/* 404 */
+
+.notfound-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-height: 80dvh;
+}
+
+@media (min-width: 768px) {
+  .notfound-main {
+    padding-top: max(9rem, 24dvh);
+  }
+}
+
+/* Footer */
+
+.footer-bar {
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    color: var(--text);
+  }
+}

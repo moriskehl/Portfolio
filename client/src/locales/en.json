@@ -2,224 +2,191 @@
   "nav": {
     "home": "Home",
     "projects": "Projects",
-    "achievements": "Achievements",
+    "achievements": "Results",
     "cv": "Resume",
     "contact": "Contact",
-    "impressum": "Legal"
+    "impressum": "Legal notice",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme",
+    "language": "Language"
   },
   "hero": {
-    "label": "// 00 - portfolio.init()"
+    "statement": "I study business informatics in a dual degree programme, build web applications and race on skis.",
+    "ctaProjects": "View projects",
+    "ctaCv": "View resume"
   },
   "intro": {
-    "label": "// 01 — about me",
-    "heading1": "From the slope",
-    "heading2": "to the code.",
-    "bio": "I'm Moris, a student at BSZ Leonberg and starting October, a dual student at DHBW with SV Informatik GmbH. At the same time, I've been ski racing since I was three years old and compete with the Ski Team Seibelseckle in the German Ski League.",
-    "stats": {
-      "yearsSkiing": "Years on skis",
-      "dslRank": "2nd place DSL",
-      "projects": "Projects",
-      "motivation": "∞ Motivation"
-    },
-    "terminal": {
-      "status": "Dual student as of Oct. 2026",
-      "location": "Stuttgart, Germany",
-      "ranking": "2nd place German Ski League"
-    }
-  },
-  "skiingSummary": {
-    "label": "// 02 — ski racing",
-    "heading1": "On the",
-    "heading2": "Slope.",
-    "desc": "On skis since the age of 2. Now an active racer in Ski Team Seibelseckle and, with them, a two-time silver medalist in the German Ski League.",
-    "cta": "View achievements →"
-  },
-  "codingSummary": {
-    "label": "// 03 — projects",
-    "heading1": "Behind the",
-    "heading2": "Screen.",
-    "desc": "From event management platforms in PHP to interactive applicant tests and AI-powered blackjack algorithms – I develop digital solutions out of passion.",
-    "cta": "View projects →"
-  },
-  "contact": {
-    "label": "// 04 — contact",
-    "heading1": "Let's build something",
-    "heading2": "great.",
-    "subtext": "Open for projects, collaboration and new challenges.",
-    "info": {
-      "email": "Email",
+    "title": "About me",
+    "bio": "I'm Moris. Since October 2026 I have been studying business informatics at DHBW Stuttgart. I spend the practical phases of my degree in application management at SV Informatik GmbH.",
+    "bio2": "I have been on skis since I was two. Today I race for Ski Team Seibelseckle in the German Ski League.",
+    "facts": {
+      "study": "Degree",
+      "studyValue": "Business informatics, DHBW Stuttgart",
+      "company": "Partner company",
+      "companyValue": "SV Informatik GmbH",
+      "ski": "Ski racing",
+      "skiValue": "Second place in the German Ski League, twice",
       "location": "Location",
-      "status": "Status",
-      "statusValue": "Dual student as of Oct. 2026",
       "locationValue": "Stuttgart, Germany"
     },
-    "form": {
-      "nameLabel": "Name",
-      "namePlaceholder": "Your Name",
-      "emailLabel": "Email",
-      "emailPlaceholder": "your@email.com",
-      "messageLabel": "Message",
-      "messagePlaceholder": "Tell me about your project...",
-      "send": "Send Message",
-      "sending": "Sending...",
-      "successTitle": "Message sent.",
-      "successDesc": "I'll get back to you soon.",
-      "errorSend": "Error sending!",
-      "errorNetwork": "Network error. Please try again later."
-    }
+    "photoAlt": "Portrait of Moris Kehl"
   },
-  "footer": {
-    "about": "About me",
-    "sections": "Sections",
-    "contact": "Contact"
+  "skiingSummary": {
+    "title": "Ski racing",
+    "desc": "I race for Ski Team Seibelseckle. We finished second in the team standings of the German Ski League in both 2025 and 2026.",
+    "cta": "View results",
+    "photoAlt": "Moris Kehl during a ski race"
+  },
+  "codingSummary": {
+    "title": "Software",
+    "desc": "At school and during an internship I have built a portal for our graduation ball, a puzzle game for job applicants and a blackjack analysis tool that uses image recognition.",
+    "cta": "View projects",
+    "posts": "Posts on LinkedIn",
+    "prev": "Previous post",
+    "next": "Next post",
+    "show": "Show post {{number}}"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtext": "Send me an email if you have a question about a project or would like to work with me.",
+    "location": "Location",
+    "locationValue": "Stuttgart, Germany",
+    "status": "Currently",
+    "statusValue": "Dual student at SV Informatik GmbH",
+    "profiles": "Profiles"
   },
   "projects": {
-    "label": "// projects",
-    "heading1": "Software &",
-    "heading2": "Systems.",
-    "subtext": "Full-stack web applications, AI experiments and more.",
-    "ctaLive": "Live View →",
+    "title": "Projects",
+    "subtext": "You can use the previews directly. They run on my own server.",
+    "open": "Open full screen",
+    "source": "View source code",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "viewLabel": "Preview size",
+    "previewOf": "Preview of {{title}}",
+    "tech": "Technologies",
     "abiball": {
-      "title": "Prom Portal",
-      "date": "Oct 2025 – Feb 2026",
-      "desc": "Comprehensive event management system specifically built for prom planning. Features a secure PHP backend with user authentication, ticket distribution, real-time participant management, customizable meal orders, and detailed payment tracking. Simplifies the logistical nightmare of organizing a large-scale school event."
+      "title": "Graduation ball portal",
+      "date": "October 2025 to February 2026",
+      "desc": "Web portal for organising our graduation ball. Guests sign in, download their ticket, choose seats and check their payment status. The organising team manages guests, payments and entry.",
+      "demoTitle": "Test login",
+      "demoId": "Guest ID",
+      "demoCode": "Code",
+      "demoNote": "The demo is in German. All of its data is made up and resets every hour."
     },
     "blackjack": {
       "title": "Blackjack AI",
-      "date": "Grade 12",
-      "desc": "Advanced card-counting AI developed as an intensive seminar course project. This Python-based application combines traditional card counting mathematics with real-time computer vision and image recognition to determine the statistically optimal game strategy dynamically."
+      "date": "Seminar course in year 12",
+      "desc": "Python program that recognises playing cards in real time and counts them. It then calculates the statistically best move."
     },
     "portfolio": {
-      "title": "Portfolio Website",
+      "title": "Portfolio",
       "date": "March 2026",
-      "desc": "This modern web application, built from the ground up using React, TypeScript, and Vite. It features a custom ASCII renderer heavily leveraging Three.js to display a 3D STL skiing model entirely composed of dynamic code characters, blending my passions for coding and alpine sports."
+      "desc": "This website. The mountain on the home page is a 3D model of Mount Hood. A custom renderer draws it live from text characters using Three.js."
     },
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "June 2025",
-      "desc": "An immersive, browser-based escape room adventure and IT puzzle platform developed natively using Next.js and Tailwind CSS. Built during my internship at SSC-Services to evaluate applicants' technical problem-solving skills, it requires players to solve logic puzzles, decrypt hidden codes, and piece together clues to find their way out."
+      "desc": "Browser puzzle game modelled on an escape room, built during my internship at SSC-Services. Applicants solve logic tasks and decode messages to show their technical understanding."
     }
   },
   "achievements": {
-    "label": "// achievements",
-    "heading1": "Ski Racing &",
-    "heading2": "Success.",
-    "stats": {
-      "saisons": "Seasons",
-      "dslSilber": "DSL Silver",
-      "teamEntry": "Local League Entry",
-      "passion": "Passion"
-    },
+    "title": "Ski racing results",
+    "subtext": "I joined the SSV Nord district at the age of 6. Since 2025 I have been racing for Ski Team Seibelseckle.",
+    "photoAlt": "Ski Team Seibelseckle celebrating with trophies in the snow",
     "items": {
       "a2026": {
-        "title": "2nd Place German Ski League",
-        "badge": "Silver",
-        "desc": "Defended second place in the team standings of the German Ski League.",
-        "detail": "German Ski League · Team Standings"
+        "period": "2026",
+        "title": "2nd place, German Ski League",
+        "desc": "We defended second place in the team standings."
       },
       "a2025": {
-        "title": "2nd Place German Ski League",
-        "badge": "Silver",
-        "desc": "Major success at the national level.",
-        "detail": "German Ski League · Team Standings"
+        "period": "2025",
+        "title": "2nd place, German Ski League",
+        "desc": "Silver in the national team standings."
       },
       "seibelseckle": {
+        "period": "Since 2025",
         "title": "Ski Team Seibelseckle",
-        "badge": "Active",
-        "desc": "Training and competitions with the Ski Team Seibelseckle.",
-        "detail": "Ski Racing · Black Forest"
+        "desc": "Training and competitions with the team from the Black Forest."
       },
       "ssvNord": {
-        "title": "SSV Nord District",
-        "badge": "Career Start",
-        "desc": "Joined at age 6. Over a decade of race training foundation.",
-        "detail": "Fundamentals & Race Training"
+        "period": "2013 to 2025",
+        "title": "SSV Nord district",
+        "desc": "I trained here for more than a decade and skied my first races."
       }
     }
   },
   "resume": {
-    "label": "// career",
-    "heading1": "Experience &",
-    "heading2": "Education.",
-    "upcoming": "UPCOMING",
-    "current": "CURRENT",
-    "labels": {
-      "experience": "// experience",
-      "education": "// education",
-      "skills": "// skills"
-    },
+    "title": "Resume",
+    "experienceTitle": "Experience",
+    "educationTitle": "Education",
+    "skillsTitle": "Skills",
     "experience": {
       "dhbw": {
-        "title": "Dual Student in Business Informatics",
-        "desc": "Dual study programme focused on application management – practical phases at SV Informatik alternating with studies at DHBW Stuttgart."
+        "period": "Since September 2026",
+        "title": "Dual student in business informatics",
+        "org": "SV Informatik GmbH, Stuttgart region",
+        "desc": "Practical phases in application management, alternating with studies at DHBW Stuttgart."
       },
       "sportStall": {
-        "title": "Minijob Cashier & Sales",
-        "desc": "Cashiering and customer service in winter sports retail."
+        "period": "Since November 2025",
+        "title": "Part-time job in checkout and sales",
+        "org": "Sport Stall, Urs und Kai Frohnmaier GbR",
+        "desc": "Running the till and advising customers in a winter sports shop."
       },
       "ssc": {
+        "period": "June 2025",
         "title": "Internship",
-        "desc": "Built an IT puzzle platform for applicant testing with JavaScript and Node.js."
+        "org": "SSC-Services GmbH, Böblingen",
+        "desc": "Built an IT puzzle game for testing applicants with JavaScript and Node.js."
       },
       "gww": {
-        "title": "Social Internship",
-        "desc": "Working with people with disabilities in social institutions."
+        "period": "May 2022",
+        "title": "Social internship",
+        "org": "GWW Gemeinnützige Werkstätten und Wohnstätten GmbH, Herrenberg",
+        "desc": "Worked with people with disabilities in social institutions."
       }
     },
     "education": {
       "dhbw": {
-        "title": "B.Sc. Business Informatics (dual study programme)",
-        "desc": "Studies in the Stuttgart region with a focus on topics such as Java and business administration."
+        "period": "Since October 2026",
+        "title": "B.Sc. in business informatics, dual degree programme",
+        "org": "DHBW Stuttgart",
+        "desc": "Subjects include Java and business administration."
       },
       "abitur": {
-        "title": "General Higher Education Entrance Qualification (Abitur)",
-        "desc": "Seminar course in AI (Blackjack algorithm)."
+        "period": "2023 to 2026",
+        "title": "Abitur (university entrance qualification)",
+        "org": "Berufliches Schulzentrum Leonberg",
+        "desc": "Seminar course in AI with the Blackjack AI project."
       },
       "gymnasium": {
-        "title": "Grammar School",
-        "desc": "General education with sports profile."
+        "period": "2017 to 2023",
+        "title": "Secondary school",
+        "org": "Maria-von-Linden-Gymnasium",
+        "desc": "General education with a focus on sports."
       }
     },
     "skills": {
-      "soft": {
-        "teamwork": "Teamwork",
-        "discipline": "Discipline",
-        "problemSolving": "Problem Solving",
-        "initiative": "Self-initiative"
-      }
+      "web": "Web",
+      "backend": "Backend",
+      "tools": "Tools",
+      "soft": "Personal",
+      "teamwork": "Teamwork",
+      "discipline": "Discipline",
+      "problemSolving": "Problem solving",
+      "initiative": "Initiative"
     }
-  },
-  "impressum": {
-    "title": "Legal Notice",
-    "back": "Back to Home"
   },
   "notFound": {
-    "title": "404 - System Error",
-    "desc": "The terrain you're looking for doesn't exist.",
-    "back": "Back to Base"
+    "title": "Page not found",
+    "desc": "There is no page at this address. It may have moved, or the link may contain a typo.",
+    "back": "Go to home page"
   },
-  "secret": {
-    "prompt": "[sudo] password for moris:",
-    "denied": "Access denied. Permission level insufficient.",
-    "granted": "Access granted. Entering restricted zone...",
-    "decrypting": "Decrypting data...",
-    "decryptError": "Decryption failed. Session invalid.",
-    "encrypted": "AES-256-GCM encrypted",
-    "exit": "exit",
-    "sessionWarning": "Data is decrypted for this session only. Closing the tab will erase it.",
-    "dashboard": {
-      "title": "// finance-dashboard",
-      "addModule": "Add module",
-      "layoutFull": "Fullscreen",
-      "layoutSplit2": "Split 2",
-      "layoutSplit4": "4-Grid",
-      "layoutCustom": "Free position",
-      "closeModule": "Close module",
-      "expandModule": "Expand",
-      "collapseModule": "Collapse",
-      "floatModule": "Detach",
-      "dockModule": "Dock",
-      "emptySlot": "Drag a module here or click to add"
-    }
+  "render": {
+    "error": "The 3D view could not be loaded. An ad or tracking blocker often prevents access to the canvas."
   }
 }

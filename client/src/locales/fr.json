@@ -2,224 +2,191 @@
   "nav": {
     "home": "Accueil",
     "projects": "Projets",
-    "achievements": "Succès",
-    "cv": "CV",
+    "achievements": "Palmarès",
+    "cv": "Parcours",
     "contact": "Contact",
-    "impressum": "Mentions légales"
+    "impressum": "Mentions légales",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "themeLight": "Activer le thème clair",
+    "themeDark": "Activer le thème sombre",
+    "language": "Langue"
   },
   "hero": {
-    "label": "// 00 - portfolio.init()"
+    "statement": "J'étudie l'informatique de gestion en alternance, je développe des applications web et je fais de la compétition de ski.",
+    "ctaProjects": "Voir les projets",
+    "ctaCv": "Voir le parcours"
   },
   "intro": {
-    "label": "// 01 — à propos",
-    "heading1": "De la piste",
-    "heading2": "au code.",
-    "bio": "Je suis Moris, lycéen au BSZ Leonberg et à partir d'octobre, étudiant en alternance à la DHBW avec SV Informatik GmbH. Parallèlement, je fais des courses de ski depuis l'âge de trois ans et je participe à la Ligue allemande de ski avec le Ski Team Seibelseckle.",
-    "stats": {
-      "yearsSkiing": "Années de ski",
-      "dslRank": "2e place DSL",
-      "projects": "Projets",
-      "motivation": "∞ Motivation"
-    },
-    "terminal": {
-      "status": "Étudiant en alternance dès oct. 2026",
-      "location": "Stuttgart, Allemagne",
-      "ranking": "2e place Ligue allemande de ski"
-    }
-  },
-  "skiingSummary": {
-    "label": "// 02 — ski alpin",
-    "heading1": "Sur la",
-    "heading2": "Piste.",
-    "desc": "Sur les skis depuis l'âge de 2 ans. Aujourd'hui, je suis coureur actif au Ski Team Seibelseckle et, avec eux, double médaillé d'argent de la Ligue allemande de ski.",
-    "cta": "Voir les succès →"
-  },
-  "codingSummary": {
-    "label": "// 03 — projets",
-    "heading1": "Derrière",
-    "heading2": "l'Écran.",
-    "desc": "Des plateformes de gestion d'événements en PHP aux tests interactifs et algorithmes de blackjack basés sur l'IA – je développe des solutions numériques par passion.",
-    "cta": "Voir les projets →"
-  },
-  "contact": {
-    "label": "// 04 — contact",
-    "heading1": "Construisons quelque",
-    "heading2": "chose de grand.",
-    "subtext": "Ouvert aux projets, échanges et nouveaux défis.",
-    "info": {
-      "email": "Email",
+    "title": "À propos",
+    "bio": "Je m'appelle Moris. Depuis octobre 2026, j'étudie l'informatique de gestion à la DHBW Stuttgart. J'effectue mes périodes en entreprise chez SV Informatik GmbH, dans la gestion d'applications.",
+    "bio2": "Je skie depuis l'âge de deux ans. Aujourd'hui, je cours avec le Ski Team Seibelseckle dans la Ligue allemande de ski.",
+    "facts": {
+      "study": "Études",
+      "studyValue": "Informatique de gestion, DHBW Stuttgart",
+      "company": "Entreprise partenaire",
+      "companyValue": "SV Informatik GmbH",
+      "ski": "Ski de compétition",
+      "skiValue": "Deux fois 2e de la Ligue allemande de ski",
       "location": "Lieu",
-      "status": "Statut",
-      "statusValue": "Étudiant en alternance dès oct. 2026",
       "locationValue": "Stuttgart, Allemagne"
     },
-    "form": {
-      "nameLabel": "Nom",
-      "namePlaceholder": "Votre nom",
-      "emailLabel": "Email",
-      "emailPlaceholder": "votre@email.fr",
-      "messageLabel": "Message",
-      "messagePlaceholder": "Parlez-moi de votre projet...",
-      "send": "Envoyer le message",
-      "sending": "Envoi en cours...",
-      "successTitle": "Message envoyé.",
-      "successDesc": "Je vous recontacte bientôt.",
-      "errorSend": "Erreur d'envoi !",
-      "errorNetwork": "Erreur réseau. Réessayez plus tard."
-    }
+    "photoAlt": "Portrait de Moris Kehl"
   },
-  "footer": {
-    "about": "À propos",
-    "sections": "Sections",
-    "contact": "Contact"
+  "skiingSummary": {
+    "title": "Ski de compétition",
+    "desc": "Je cours avec le Ski Team Seibelseckle. En 2025 et en 2026, nous avons terminé deuxièmes au classement par équipe de la Ligue allemande de ski.",
+    "cta": "Voir le palmarès",
+    "photoAlt": "Moris Kehl pendant une course de ski"
+  },
+  "codingSummary": {
+    "title": "Logiciels",
+    "desc": "À l'école et en stage, j'ai créé un portail pour notre bal de fin d'études, un jeu d'énigmes pour des candidats et un outil d'analyse du blackjack par reconnaissance d'images.",
+    "cta": "Voir les projets",
+    "posts": "Publications sur LinkedIn",
+    "prev": "Publication précédente",
+    "next": "Publication suivante",
+    "show": "Afficher la publication {{number}}"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtext": "Écrivez-moi un e-mail si vous avez une question sur un projet ou si vous souhaitez travailler avec moi.",
+    "location": "Lieu",
+    "locationValue": "Stuttgart, Allemagne",
+    "status": "Actuellement",
+    "statusValue": "Étudiant en alternance chez SV Informatik GmbH",
+    "profiles": "Profils"
   },
   "projects": {
-    "label": "// projets",
-    "heading1": "Logiciels &",
-    "heading2": "Systèmes.",
-    "subtext": "Applications web full-stack, expériences d'IA et plus.",
-    "ctaLive": "Voir en direct →",
+    "title": "Projets",
+    "subtext": "Les aperçus sont interactifs et fonctionnent sur mon propre serveur.",
+    "open": "Ouvrir en plein écran",
+    "source": "Voir le code source",
+    "desktop": "Ordinateur",
+    "mobile": "Mobile",
+    "viewLabel": "Format de l'aperçu",
+    "previewOf": "Aperçu de {{title}}",
+    "tech": "Technologies",
     "abiball": {
-      "title": "Portail de Bal",
-      "date": "Oct. 2025 – Fév. 2026",
-      "desc": "Système complet de gestion d'événements conçu spécifiquement pour l'organisation de bals. Comprend un backend PHP sécurisé avec authentification, distribution de billets, gestion des participants en temps réel, commandes de repas personnalisables et suivi détaillé des paiements pour simplifier massivement la logistique."
+      "title": "Portail du bal de fin d'études",
+      "date": "Octobre 2025 à février 2026",
+      "desc": "Portail web pour organiser notre bal de fin d'études. Les invités se connectent, téléchargent leur billet, choisissent leurs places et consultent l'état de leur paiement. L'équipe d'organisation gère les participants, les paiements et l'entrée.",
+      "demoTitle": "Accès de test",
+      "demoId": "Identifiant",
+      "demoCode": "Code",
+      "demoNote": "La démo est en allemand. Ses données sont fictives et réinitialisées toutes les heures."
     },
     "blackjack": {
-      "title": "IA Blackjack",
-      "date": "Terminale",
-      "desc": "IA avancée de comptage de cartes développée dans le cadre d'un séminaire intensif. Cette application en Python combine les mathématiques traditionnelles de comptage avec la vision par ordinateur et la reconnaissance d'image en temps réel pour déterminer la stratégie de jeu statistiquement optimale."
+      "title": "Blackjack AI",
+      "date": "Séminaire en classe 12",
+      "desc": "Programme Python qui reconnaît les cartes à jouer en temps réel et les compte. Il calcule ensuite le meilleur coup d'un point de vue statistique."
     },
     "portfolio": {
-      "title": "Site Portfolio",
+      "title": "Portfolio",
       "date": "Mars 2026",
-      "desc": "Cette application web moderne, entièrement conçue avec React, TypeScript et Vite. Elle intègre un moteur de rendu ASCII sur mesure utilisant Three.js pour afficher un modèle 3D STL de ski composé de caractères de code dynamiques, mêlant ma passion pour le web et les sports alpins."
+      "desc": "Ce site. La montagne de la page d'accueil est un modèle 3D du mont Hood. Un moteur de rendu sur mesure la dessine en direct avec des caractères, à l'aide de Three.js."
     },
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "Juin 2025",
-      "desc": "Une aventure immersive de type escape room par navigateur et un puzzle informatique sous Next.js. Développée pendant mon stage chez SSC-Services afin d'évaluer les capacités des candidats. Les joueurs y affrontent des énigmes logiques et déchiffrent des codes pour trouver la sortie."
+      "desc": "Jeu d'énigmes dans le navigateur, inspiré des escape games et créé pendant mon stage chez SSC-Services. Les candidats résolvent des problèmes logiques et déchiffrent des codes pour montrer leurs compétences techniques."
     }
   },
   "achievements": {
-    "label": "// succès",
-    "heading1": "Ski de Compétition &",
-    "heading2": "Succès.",
-    "stats": {
-      "saisons": "Saisons",
-      "dslSilber": "DSL Argent",
-      "teamEntry": "Entrée Ligue",
-      "passion": "Passion"
-    },
+    "title": "Palmarès en ski de compétition",
+    "subtext": "J'ai rejoint le district SSV Nord à l'âge de 6 ans. Depuis 2025, je cours avec le Ski Team Seibelseckle.",
+    "photoAlt": "Le Ski Team Seibelseckle fête ses trophées dans la neige",
     "items": {
       "a2026": {
-        "title": "2e place Ligue allemande de ski",
-        "badge": "Argent",
-        "desc": "Deuxième place au classement par équipe défendue.",
-        "detail": "Ligue allemande de ski · Classement par équipe"
+        "period": "2026",
+        "title": "2e place, Ligue allemande de ski",
+        "desc": "Nous avons défendu la deuxième place au classement par équipe."
       },
       "a2025": {
-        "title": "2e place Ligue allemande de ski",
-        "badge": "Argent",
-        "desc": "Grand succès au niveau national.",
-        "detail": "Ligue allemande de ski · Classement par équipe"
+        "period": "2025",
+        "title": "2e place, Ligue allemande de ski",
+        "desc": "Médaille d'argent au classement national par équipe."
       },
       "seibelseckle": {
+        "period": "Depuis 2025",
         "title": "Ski Team Seibelseckle",
-        "badge": "Actif",
-        "desc": "Entraînement et compétitions au Ski Team Seibelseckle.",
-        "detail": "Ski de compétition · Forêt-Noire"
+        "desc": "Entraînements et compétitions avec l'équipe de la Forêt-Noire."
       },
       "ssvNord": {
+        "period": "2013 à 2025",
         "title": "District SSV Nord",
-        "badge": "Début de carrière",
-        "desc": "Rejoint à 6 ans. Plus d'une décennie de formation.",
-        "detail": "Bases & Entraînement de course"
+        "desc": "Je m'y suis entraîné pendant plus de dix ans et j'y ai disputé mes premières courses."
       }
     }
   },
   "resume": {
-    "label": "// parcours",
-    "heading1": "Expérience &",
-    "heading2": "Formation.",
-    "upcoming": "À VENIR",
-    "current": "ACTUEL",
-    "labels": {
-      "experience": "// expérience",
-      "education": "// formation",
-      "skills": "// compétences"
-    },
+    "title": "Parcours",
+    "experienceTitle": "Expérience",
+    "educationTitle": "Formation",
+    "skillsTitle": "Compétences",
     "experience": {
       "dhbw": {
+        "period": "Depuis septembre 2026",
         "title": "Étudiant en alternance en informatique de gestion",
-        "desc": "Cursus en alternance axé sur l'Application Management – phases pratiques chez SV Informatik en alternance avec les études à la DHBW Stuttgart."
+        "org": "SV Informatik GmbH, région de Stuttgart",
+        "desc": "Périodes en entreprise dans la gestion d'applications, en alternance avec les études à la DHBW Stuttgart."
       },
       "sportStall": {
-        "title": "Minijob Caissier & Vente",
-        "desc": "Caisse et conseil client en vente d'articles de sports d'hiver."
+        "period": "Depuis novembre 2025",
+        "title": "Emploi à temps partiel en caisse et vente",
+        "org": "Sport Stall, Urs und Kai Frohnmaier GbR",
+        "desc": "Tenue de la caisse et conseil aux clients dans un magasin de sports d'hiver."
       },
       "ssc": {
+        "period": "Juin 2025",
         "title": "Stage",
-        "desc": "Développement d'une plateforme de puzzle IT pour le test de candidats avec JavaScript et Node.js."
+        "org": "SSC-Services GmbH, Böblingen",
+        "desc": "Développement d'un jeu d'énigmes informatiques pour tester des candidats, avec JavaScript et Node.js."
       },
       "gww": {
+        "period": "Mai 2022",
         "title": "Stage social",
-        "desc": "Travail avec des personnes en situation de handicap."
+        "org": "GWW Gemeinnützige Werkstätten und Wohnstätten GmbH, Herrenberg",
+        "desc": "Travail avec des personnes en situation de handicap dans des établissements sociaux."
       }
     },
     "education": {
       "dhbw": {
-        "title": "B.Sc. Informatique de gestion (cursus en alternance)",
-        "desc": "Études dans la région de Stuttgart, avec notamment Java et la gestion d'entreprise."
+        "period": "Depuis octobre 2026",
+        "title": "B.Sc. en informatique de gestion, en alternance",
+        "org": "DHBW Stuttgart",
+        "desc": "Les matières comprennent notamment Java et la gestion d'entreprise."
       },
       "abitur": {
-        "title": "Baccalauréat général (Abitur)",
-        "desc": "Séminaire en IA (algorithme Blackjack)."
+        "period": "2023 à 2026",
+        "title": "Abitur (équivalent du baccalauréat)",
+        "org": "Berufliches Schulzentrum Leonberg",
+        "desc": "Séminaire en IA avec le projet Blackjack AI."
       },
       "gymnasium": {
-        "title": "Lycée",
-        "desc": "Formation scolaire avec profil sport."
+        "period": "2017 à 2023",
+        "title": "Enseignement secondaire",
+        "org": "Maria-von-Linden-Gymnasium",
+        "desc": "Formation générale avec un profil sportif."
       }
     },
     "skills": {
-      "soft": {
-        "teamwork": "Travail d'équipe",
-        "discipline": "Discipline",
-        "problemSolving": "Résolution de problèmes",
-        "initiative": "Esprit d'initiative"
-      }
+      "web": "Web",
+      "backend": "Backend",
+      "tools": "Outils",
+      "soft": "Qualités personnelles",
+      "teamwork": "Travail d'équipe",
+      "discipline": "Discipline",
+      "problemSolving": "Résolution de problèmes",
+      "initiative": "Esprit d'initiative"
     }
-  },
-  "impressum": {
-    "title": "Mentions Légales",
-    "back": "Retour à l'accueil"
   },
   "notFound": {
-    "title": "404 - Erreur Système",
-    "desc": "Le terrain recherché n'existe pas.",
-    "back": "Retour à la base"
+    "title": "Page introuvable",
+    "desc": "Il n'y a pas de page à cette adresse. Elle a peut-être été déplacée, ou le lien contient une faute de frappe.",
+    "back": "Aller à l'accueil"
   },
-  "secret": {
-    "prompt": "[sudo] mot de passe pour moris :",
-    "denied": "Accès refusé. Niveau d'autorisation insuffisant.",
-    "granted": "Accès accordé. Entrée en zone restreinte...",
-    "decrypting": "Déchiffrement des données...",
-    "decryptError": "Échec du déchiffrement. Session invalide.",
-    "encrypted": "Chiffré AES-256-GCM",
-    "exit": "exit",
-    "sessionWarning": "Les données ne sont déchiffrées que pour cette session. Fermer l'onglet les effacera.",
-    "dashboard": {
-      "title": "// tableau-de-bord",
-      "addModule": "Ajouter un module",
-      "layoutFull": "Plein écran",
-      "layoutSplit2": "Split 2",
-      "layoutSplit4": "Grille 4",
-      "layoutCustom": "Position libre",
-      "closeModule": "Fermer le module",
-      "expandModule": "Développer",
-      "collapseModule": "Réduire",
-      "floatModule": "Détacher",
-      "dockModule": "Ancrer",
-      "emptySlot": "Glissez un module ici ou cliquez pour ajouter"
-    }
+  "render": {
+    "error": "La vue 3D n'a pas pu être chargée. Un bloqueur de publicité ou de pistage empêche souvent l'accès au canvas."
   }
 }

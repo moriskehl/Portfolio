@@ -1,5 +1,5 @@
 /**
- * LinkedInPostCard — self-hosted stand-in for the LinkedIn embed iframe.
+ * Self-hosted stand-in for the LinkedIn embed iframe.
  * No request goes to LinkedIn until the visitor clicks through, so there is
  * no cookie banner and no third-party cookies.
  */
@@ -226,7 +226,7 @@ export default function LinkedInPostCard({ post }: { post: LinkedInPost }) {
         </div>
       )}
 
-      {/* Actions — like the embed, each one opens the post on LinkedIn */}
+      {/* Actions: like the embed, each one opens the post on LinkedIn */}
       <div style={{ display: "flex", borderTop: "1px solid rgba(0,0,0,0.08)", margin: "0 16px", padding: "4px 0 8px" }}>
         {actions.map(({ label, Icon }) => (
           <a

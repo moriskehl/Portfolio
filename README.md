@@ -1,75 +1,45 @@
-# Matrix Ski Portfolio – Moris Kehl
+# Portfolio
 
-Dieses Repository enthält den Quellcode für meine persönliche Portfolio-Website. Das Projekt vereint meine Leidenschaft für den **alpinen Skisport** mit meiner Begeisterung für die **Softwareentwicklung**.
+Quellcode von [moriskehl.tech](https://moriskehl.tech), der persönlichen Website von Moris Kehl.
 
-## 🎯 Zweck der Seite
-Die Website dient als digitale Visitenkarte und Showcase für meine Projekte, meinen sportlichen Werdegang und meine technischen Fähigkeiten. Sie wurde mit einem Fokus auf moderne Webtechnologien, Performance und ein einzigartiges "Matrix-Ski"-Design entwickelt.
+Die Seite gibt es auf Deutsch, Englisch und Französisch. Der Berg auf der Startseite ist ein 3D-Modell des Mount Hood, das Three.js im Browser live aus Textzeichen zeichnet.
 
-## ✨ Hauptfunktionen
-- **Kombiniertes Design**: Ein moderner Portfolio-Look, der Ski-Elemente mit einer Coding-Ästhetik (ASCII, Terminals, Glitch-Effekte) verbindet.
-- **3D ASCII-Rendering**: Ein interaktives 3D-Skimodell (STL), das mit Three.js gerendert und durch einen Custom-Shader in dynamische ASCII-Zeichen umgewandelt wird.
-- **Interaktive Animationen**: Flüssige, scroll-gesteuerte Übergänge und Hover-Effekte mittels GSAP und Framer Motion.
-- **Mehrsprachigkeit (i18n)**: Unterstützung für Deutsch, Englisch und Französisch.
-- **Projekt-Showcase**: Detaillierte Vorstellung meiner wichtigsten Softwareprojekte (z. B. Abiball Portal, Blackjack AI).
-- **Finanz-Dashboard (Secret)**: Ein passwortgeschützter Bereich mit einem modularen Dashboard für Finanzdaten, inklusive AES-256-Verschlüsselung im LocalStorage.
-- **Responsive Design**: Optimierte Darstellung für alle Endgeräte, vom Smartphone bis zum Desktop.
+## Technik
 
-## 🛠️ Tech Stack
-- **Frontend**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) & [Radix UI](https://www.radix-ui.com/)
-- **Animationen**: [GSAP](https://greensock.com/gsap/) & [Framer Motion](https://www.framer.com/motion/)
-- **3D/Grafik**: [Three.js](https://threejs.org/) & [@react-three/fiber](https://github.com/pmndrs/react-three-fiber)
-- **Routing**: [Wouter](https://github.com/molefrog/wouter)
-- **Lokalisierung**: [i18next](https://www.i18next.com/)
-- **Backend/Integration**: [Express](https://expressjs.com/) (Server-Layer) & [Appwrite](https://appwrite.io/) (für bestimmte Services)
+React, TypeScript, Vite, Tailwind CSS und Three.js. Ein kleiner Express-Server liefert die fertigen Dateien aus und leitet `/demo` an die Projekt-Demos weiter.
 
-## 🚀 Installation & Lokale Entwicklung
+## Entwicklung
 
-### Voraussetzungen
-Stellen Sie sicher, dass [Node.js](https://nodejs.org/) und [pnpm](https://pnpm.io/) installiert sind.
+Benötigt werden Node.js 22 und pnpm.
 
-### Setup
-1. Repository klonen:
-   ```bash
-   git clone [repository-url]
-   cd Portfolio
-   ```
-
-2. Abhängigkeiten installieren:
-   ```bash
-   pnpm install
-   ```
-
-3. Entwicklungsserver starten:
-   ```bash
-   pnpm run dev
-   ```
-
-4. Build erstellen:
-   ```bash
-   pnpm run build
-   ```
-
-## 📄 Lizenz
-Dieses Projekt ist unter der MIT-Lizenz lizenziert. Weitere Details finden Sie in der `LICENSE` Datei (falls vorhanden).
-
-## 💖 Sponsoring & Unterstützung
-Du kannst die Sichtbarkeit dieses Open-Source-Projekts erhöhen, indem du einen Sponsor-Button aktivierst.
-
-### Über FUNDING-Dateien
-Die Konfiguration des Sponsor-Buttons erfolgt über eine `FUNDING.yml`-Datei im Ordner `.github` deines Repositorys. Du kannst verschiedene Plattformen wie GitHub Sponsors, Ko-fi, Patreon oder benutzerdefinierte URLs verknüpfen.
-
-**Beispiel für eine `FUNDING.yml`:**
-```yaml
-github: [dein-benutzername]
-ko_fi: dein-benutzername
-custom: ["https://deine-website.de"]
+```bash
+pnpm install
+pnpm dev      # Entwicklungsserver
+pnpm check    # Typprüfung
+pnpm build    # Website und Server nach dist/
+pnpm start    # gebaute Version auf Port 3000
 ```
 
-### Sponsor-Button aktivieren
-1. Navigiere zu den **Settings** deines Repositorys auf GitHub.
-2. Wähle im Abschnitt **Features** die Option **Sponsorships** aus.
-3. Klicke auf **Set up sponsor button** und erstelle die `FUNDING.yml`.
+Alle Texte stehen in `client/src/locales`. Jeder Schlüssel muss in allen drei Sprachen vorhanden sein.
 
----
-*Entwickelt von Moris Kehl*
+## Projekt-Demos
+
+Die Vorschauen auf der Projektseite sind echte, bedienbare Anwendungen. Beide laufen in einem Docker-Container:
+
+| Adresse | Projekt |
+| --- | --- |
+| `/demo/abiball/` | [Abiball-Portal](https://github.com/moriskehl/Abiball) |
+| `/demo/schluesselerlebnis/` | [Schlüsselerlebnis](https://github.com/moriskehl/Schluesselerlebnis) |
+
+```bash
+docker compose -f demos/compose.yml up -d --build
+demos/check.sh http://localhost:3000
+```
+
+Der Testzugang für das Abiball-Portal ist `DEMO1S` mit dem Code `abiball-demo`. Alle Gäste sind erfunden, und die Daten werden stündlich zurückgesetzt.
+
+Der Server erwartet die Demos unter `http://172.17.0.1:8099`. Mit der Umgebungsvariable `DEMO_ORIGIN` lässt sich eine andere Adresse einstellen.
+
+## Lizenz
+
+MIT

@@ -1,0 +1,8 @@
+services:
+  portfolio-demos:
+    build: .
+    image: portfolio-demos
+    restart: unless-stopped
+    mem_limit: 512m
+    # Docker's default bridge gateway: reachable by the portfolio container, not from the LAN.
+    ports: ["172.17.0.1:8099:8080"]

@@ -1,225 +1,123 @@
-/*
- * Navbar — Strict B/W/Blue
- * Transparent → frosted on scroll.
- * Blue underline on active section.
- * Mobile hamburger menu on small screens.
- * Theme toggle (sun/moon).
- */
-
 import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "wouter";
 import { useTheme } from "../contexts/ThemeContext";
-import { Sun, Moon, Home, Briefcase, Trophy, GraduationCap } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-const NAV_ROUTES = [
+const LINKS = [
   { labelKey: "nav.projects", href: "/projects" },
   { labelKey: "nav.achievements", href: "/achievements" },
   { labelKey: "nav.cv", href: "/cv" },
 ];
 
-const MOBILE_LINKS = [
-  { labelKey: "nav.home", href: "/", icon: Home },
-  { labelKey: "nav.projects", href: "/projects", icon: Briefcase },
-  { labelKey: "nav.achievements", href: "/achievements", icon: Trophy },
-  { labelKey: "nav.cv", href: "/cv", icon: GraduationCap },
-];
-
 export default function Navbar() {
   const { t } = useTranslation();
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const [location, navigate] = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 80);
-      const ids = ["intro", "grid", "contact"];
-      for (const id of [...ids].reverse()) {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 140) {
-          setActive(id);
-          return;
-        }
-      }
-      setActive("");
-    };
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll when menu is open
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 900px)");
+    const close = () => setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
   }, [menuOpen]);
 
-  const [location] = useLocation();
-  const isHome = location === "/";
-
-  const scrollTo = (e: React.MouseEvent, id: string) => {
+  const goToContact = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (isHome) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
+    if (location === "/") {
+      // Wait until the closed menu no longer locks scrolling
+      requestAnimationFrame(() =>
+        document.getElementById("contact")?.scrollIntoView()
+      );
     } else {
-      window.location.href = `/#${id}`;
+      navigate("/#contact");
     }
   };
 
-  const handleMobileLink = (href: string) => {
-    setMenuOpen(false);
-    if (href.startsWith("/#")) {
-      const id = href.slice(2);
-      if (isHome) {
-        setTimeout(() => {
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      } else {
-        window.location.href = href;
-      }
-    }
-    // wouter handles /projects etc. via Link below
-  };
+  const links = (
+    <>
+      {LINKS.map(({ labelKey, href }) => (
+        <Link
+          key={href}
+          href={href}
+          className="nav-link"
+          aria-current={location === href ? "page" : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          {t(labelKey)}
+        </Link>
+      ))}
+      <a href="/#contact" className="nav-link" onClick={goToContact}>
+        {t("nav.contact")}
+      </a>
+    </>
+  );
+
+  const settings = (
+    <div className="nav-settings">
+      <LanguageSwitcher />
+      <button
+        type="button"
+        className="icon-button"
+        onClick={toggleTheme}
+        aria-label={t(theme === "dark" ? "nav.themeLight" : "nav.themeDark")}
+      >
+        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
+    </div>
+  );
 
   return (
-    <>
-      <nav
-        className="fixed top-0 left-0 right-0 transition-all duration-300"
-        style={{
-          zIndex: 60,
-          background: scrolled || menuOpen ? "var(--t-nav-bg)" : "transparent",
-          backdropFilter: scrolled || menuOpen ? "blur(16px)" : "none",
-          borderBottom: scrolled ? "1px solid var(--t-border)" : "1px solid transparent",
-        }}
-      >
-        <div className="container flex items-center justify-between py-5">
-          {/* Logo */}
-          <Link
-            href="/"
-            style={{
-              zIndex: 60,
-              position: "relative",
-              display: "flex",
-              alignItems: "center",
-            }}
-            onClick={() => setMenuOpen(false)}
-          >
-            <img 
-              src="/logo.png" 
-              alt="MK" 
-              style={{ height: "48px", width: "auto" }} 
-            />
-          </Link>
-
-          {/* Desktop Links */}
-          <ul className="flex items-center gap-8 list-none m-0 p-0">
-            {!isHome && (
-              <li className="hidden lg:block">
-                <Link href="/" className="nav-link">
-                  {t("nav.home")}
-                </Link>
-              </li>
-            )}
-            {NAV_ROUTES.map((item) => (
-              <li key={item.labelKey} className="hidden lg:block">
-                <Link
-                  href={item.href}
-                  className="nav-link"
-                >
-                  {t(item.labelKey)}
-                </Link>
-              </li>
-            ))}
-
-            {/* Language Switcher */}
-            <li className="hidden lg:block">
-              <LanguageSwitcher />
-            </li>
-
-            <li className="hidden lg:block">
-              <button
-                className="theme-toggle"
-                onClick={toggleTheme}
-                aria-label={theme === "dark" ? "Zu Light Mode wechseln" : "Zu Dark Mode wechseln"}
-              >
-                {theme === "dark" ? <Sun /> : <Moon />}
-              </button>
-            </li>
-
-            <li className="hidden lg:block">
-              <a
-                href="#contact"
-                onClick={(e) => scrollTo(e, "contact")}
-                className="btn-nav-contact btn-slanted"
-                style={{ padding: "0.45rem 1.1rem", fontSize: "0.7rem" }}
-              >
-                <span>{t("nav.contact")}</span>
-              </a>
-            </li>
-
-            {/* Mobile hamburger */}
-            <li className="lg:hidden">
-              <button
-                className={`mobile-menu-btn ${menuOpen ? "open" : ""}`}
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-label="Menü"
-                aria-expanded={menuOpen}
-              >
-                <span />
-                <span />
-                <span />
-              </button>
-            </li>
-          </ul>
-        </div>
-      </nav>
-
-      {/* Mobile overlay */}
-      <div className={`mobile-menu-overlay ${menuOpen ? "open" : ""}`}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "2.5rem" }}>
-          {MOBILE_LINKS.map((item) => {
-            const Icon = item.icon;
-            return item.href.startsWith("/") && !item.href.startsWith("/#") ? (
-              <Link
-                key={item.labelKey}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
-              >
-                <Icon size={20} />
-                {t(item.labelKey)}
-              </Link>
-            ) : (
-              <a
-                key={item.labelKey}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleMobileLink(item.href);
-                }}
-                style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
-              >
-                <Icon size={20} />
-                {t(item.labelKey)}
-              </a>
-            );
-          })}
-          <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem", alignItems: "center" }}>
-            <LanguageSwitcher />
-            
-            {/* Mobile theme toggle */}
-            <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Zu Light Mode wechseln" : "Zu Dark Mode wechseln"}
-            >
-              {theme === "dark" ? <Sun /> : <Moon />}
-            </button>
-          </div>
-        </div>
+    <header className={`nav ${scrolled || menuOpen ? "is-solid" : ""}`}>
+      <div className="wrap nav-bar">
+        <Link
+          href="/"
+          className="nav-logo"
+          aria-label={t("nav.home")}
+          onClick={() => setMenuOpen(false)}
+        >
+          <img src="/logo.png" alt="" width={48} height={48} />
+        </Link>
+        <nav className="nav-desktop">
+          {links}
+          {settings}
+        </nav>
+        <button
+          type="button"
+          className="icon-button nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-menu"
+          aria-label={t(menuOpen ? "nav.menuClose" : "nav.menuOpen")}
+          onClick={() => setMenuOpen(open => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
-    </>
+      {menuOpen && (
+        <nav id="nav-menu" className="wrap nav-menu">
+          {links}
+          {settings}
+        </nav>
+      )}
+    </header>
   );
 }

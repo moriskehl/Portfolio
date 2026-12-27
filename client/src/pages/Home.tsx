@@ -1,18 +1,18 @@
-import { useEffect } from "react";
+import CodingSummary from "../components/CodingSummary";
+import ContactFooter from "../components/ContactFooter";
 import Hero from "../components/Hero";
 import Intro from "../components/Intro";
-import SkiingSummary from "@/components/SkiingSummary";
-import CodingSummary from "@/components/CodingSummary";
-import ContactFooter from "@/components/ContactFooter";
+import SkiingSummary from "../components/SkiingSummary";
 
 export default function Home() {
-
   return (
-    <div style={{ background: "#000000", minHeight: "100dvh" }}>
-      <Hero />
-      <Intro />
-      <SkiingSummary />
-      <CodingSummary />
+    <div className="page">
+      <main>
+        <Hero />
+        <Intro />
+        <SkiingSummary />
+        <CodingSummary />
+      </main>
       <ContactFooter />
     </div>
   );

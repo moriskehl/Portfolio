@@ -5,221 +5,188 @@
     "achievements": "Erfolge",
     "cv": "Werdegang",
     "contact": "Kontakt",
-    "impressum": "Impressum"
+    "impressum": "Impressum",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "themeLight": "Helles Design einschalten",
+    "themeDark": "Dunkles Design einschalten",
+    "language": "Sprache"
   },
   "hero": {
-    "label": "// 00 - portfolio.init()"
+    "statement": "Ich studiere Wirtschaftsinformatik im dualen Studium, entwickle Webanwendungen und fahre Skirennen.",
+    "ctaProjects": "Projekte ansehen",
+    "ctaCv": "Werdegang ansehen"
   },
   "intro": {
-    "label": "// 01 — über mich",
-    "heading1": "Von der Piste",
-    "heading2": "zum Code.",
-    "bio": "Ich bin Moris, Abiturient am BSZ Leonberg und ab Oktober dualer Student an der DHBW mit SV Informatik GmbH. Gleichzeitig fahre ich seit meinem dritten Lebensjahr Skirennlauf und starte mit dem Ski Team Seibelseckle in der Deutschen Ski Liga.",
-    "stats": {
-      "yearsSkiing": "Jahre auf Ski",
-      "dslRank": "2. Platz DSL",
-      "projects": "Projekte",
-      "motivation": "∞ Motivation"
-    },
-    "terminal": {
-      "status": "Dualer Student ab Okt. 2026",
-      "location": "Stuttgart, Deutschland",
-      "ranking": "2. Platz Deutsche Ski Liga"
-    }
-  },
-  "skiingSummary": {
-    "label": "// 02 — skirennlauf",
-    "heading1": "Auf der",
-    "heading2": "Piste.",
-    "desc": "Seit dem Alter von 2 Jahren auf Ski. Mittlerweile aktiver Rennläufer im Ski Team Seibelseckle und mit ihnen 2-facher Silbermedaillengewinner der Deutschen Ski Liga.",
-    "cta": "Erfolge ansehen →"
-  },
-  "codingSummary": {
-    "label": "// 03 — projekte",
-    "heading1": "Hinter dem",
-    "heading2": "Bildschirm.",
-    "desc": "Von Eventmanagement-Plattformen in PHP bis hin zu interaktiven Bewerbertests und KI-gestützten Blackjack-Algorithmen – ich entwickle digitale Lösungen aus Leidenschaft.",
-    "cta": "Projekte ansehen →"
-  },
-  "contact": {
-    "label": "// 04 — kontakt",
-    "heading1": "Lass uns etwas",
-    "heading2": "Großes bauen.",
-    "subtext": "Offen für Projekte, fachlichen Austausch und neue Herausforderungen.",
-    "info": {
-      "email": "Email",
+    "title": "Über mich",
+    "bio": "Ich bin Moris und studiere seit Oktober 2026 Wirtschaftsinformatik an der DHBW Stuttgart. Die Praxisphasen verbringe ich bei der SV Informatik GmbH im Application Management.",
+    "bio2": "Seit meinem dritten Lebensjahr stehe ich auf Ski. Heute starte ich mit dem Ski Team Seibelseckle in der Deutschen Ski Liga.",
+    "facts": {
+      "study": "Studium",
+      "studyValue": "Wirtschaftsinformatik, DHBW Stuttgart",
+      "company": "Praxispartner",
+      "companyValue": "SV Informatik GmbH",
+      "ski": "Skirennlauf",
+      "skiValue": "Zweimal 2. Platz in der Deutschen Ski Liga",
       "location": "Standort",
-      "status": "Status",
-      "statusValue": "Dualer Student ab Okt. 2026",
       "locationValue": "Stuttgart, Deutschland"
     },
-    "form": {
-      "nameLabel": "Name",
-      "namePlaceholder": "Dein Name",
-      "emailLabel": "Email",
-      "emailPlaceholder": "deine@email.de",
-      "messageLabel": "Nachricht",
-      "messagePlaceholder": "Erzähl mir von deinem Projekt...",
-      "send": "Nachricht senden",
-      "sending": "Wird gesendet...",
-      "successTitle": "Nachricht gesendet.",
-      "successDesc": "Ich melde mich bald bei dir zurück.",
-      "errorSend": "Fehler beim Senden!",
-      "errorNetwork": "Netzwerkfehler. Bitte versuche es später noch einmal."
-    }
+    "photoAlt": "Porträt von Moris Kehl"
   },
-  "footer": {
-    "about": "Über mich",
-    "sections": "Bereiche",
-    "contact": "Kontakt"
+  "skiingSummary": {
+    "title": "Skirennlauf",
+    "desc": "Ich fahre aktiv Rennen im Ski Team Seibelseckle. In der Teamwertung der Deutschen Ski Liga sind wir 2025 und 2026 jeweils Zweiter geworden.",
+    "cta": "Erfolge ansehen",
+    "photoAlt": "Moris Kehl bei einem Skirennen"
+  },
+  "codingSummary": {
+    "title": "Software",
+    "desc": "In Schule und Praktikum sind bisher ein Portal für unseren Abiball, ein Rätselspiel für Bewerber und eine Blackjack-Analyse mit Bilderkennung entstanden.",
+    "cta": "Projekte ansehen",
+    "posts": "Beiträge auf LinkedIn",
+    "prev": "Vorheriger Beitrag",
+    "next": "Nächster Beitrag",
+    "show": "Beitrag {{number}} anzeigen"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtext": "Schreib mir gern eine E-Mail, wenn du Fragen zu einem Projekt hast oder mit mir zusammenarbeiten möchtest.",
+    "location": "Standort",
+    "locationValue": "Stuttgart, Deutschland",
+    "status": "Aktuell",
+    "statusValue": "Dualer Student bei der SV Informatik GmbH",
+    "profiles": "Profile"
   },
   "projects": {
-    "label": "// projekte",
-    "heading1": "Software &",
-    "heading2": "Systeme.",
-    "subtext": "Full-Stack Webanwendungen, KI-Experimente und mehr.",
-    "ctaLive": "Live ansehen →",
+    "title": "Projekte",
+    "subtext": "Die Vorschauen sind bedienbar und laufen auf meinem eigenen Server.",
+    "open": "Vollbild öffnen",
+    "source": "Quellcode ansehen",
+    "desktop": "Desktop",
+    "mobile": "Mobil",
+    "viewLabel": "Ansicht der Vorschau",
+    "previewOf": "Vorschau von {{title}}",
+    "tech": "Technologien",
     "abiball": {
-      "title": "Abiball Portal",
-      "date": "Okt. 2025 – Feb. 2026",
-      "desc": "Umfassendes Event-Management-System, das speziell für die Abiball-Planung entwickelt wurde. Es verfügt über ein sicheres PHP-Backend mit Benutzerauthentifizierung, Ticketverteilung, Echtzeit-Teilnehmerverwaltung, anpassbaren Essensbestellungen und einer detaillierten Zahlungsverfolgung, um die logitische Herausforderung eines solch großen Events zu vereinfachen."
+      "title": "Abiball-Portal",
+      "date": "Oktober 2025 bis Februar 2026",
+      "desc": "Webportal für die Organisation unseres Abiballs. Gäste melden sich an, laden ihr Ticket herunter, wählen Sitzplätze und sehen ihren Zahlungsstand. Das Organisationsteam verwaltet Teilnehmer, Zahlungen und den Einlass.",
+      "demoTitle": "Testzugang",
+      "demoId": "Gast-ID",
+      "demoCode": "Code",
+      "demoNote": "Alle Daten in der Demo sind erfunden und werden stündlich zurückgesetzt."
     },
     "blackjack": {
       "title": "Blackjack AI",
-      "date": "Klasse 12",
-      "desc": "Fortschrittliche Kartenzähl-KI, entwickelt als intensives Seminarkurs-Projekt. Diese Python-basierte Anwendung kombiniert die Mathematik des traditionellen Kartenzählens mit Echtzeit-Bilderkennung durch Computer Vision, um die statistisch optimale Spielstrategie in Echtzeit zu ermitteln."
+      "date": "Seminarkurs in Klasse 12",
+      "desc": "Python-Programm, das Spielkarten in Echtzeit per Bilderkennung erfasst und mitzählt. Daraus berechnet es den statistisch besten Spielzug."
     },
     "portfolio": {
-      "title": "Portfolio Website",
+      "title": "Portfolio",
       "date": "März 2026",
-      "desc": "Diese moderne Webanwendung, von Grund auf neu entwickelt mit React, TypeScript und Vite. Sie besticht durch einen Custom ASCII-Renderer, der mithilfe von Three.js ein 3D-STL-Skimodell vollständig aus dynamischen Codezeichen darstellt und so meine Leidenschaft für das Programmieren und den alpinen Skisport vereint."
+      "desc": "Diese Website. Der Berg auf der Startseite ist ein 3D-Modell des Mount Hood. Ein eigener Renderer zeichnet es mit Three.js live aus Textzeichen."
     },
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "Juni 2025",
-      "desc": "Ein immersives, browserbasiertes Escape-Room-Abenteuer und IT-Puzzle-Plattform in Next.js und Tailwind CSS. Entwickelt während meines Praktikums bei SSC-Services zur Evaluierung der IT-Fähigkeiten von Bewerbern. Die Spieler müssen logische Rätsel lösen, Codes entschlüsseln und Hinweise kombinieren, um den Weg hinaus zu finden."
+      "desc": "Rätselspiel im Browser nach dem Prinzip eines Escape Rooms, entstanden in meinem Praktikum bei SSC-Services. Bewerber lösen Logikaufgaben und entschlüsseln Codes und zeigen so ihr technisches Verständnis."
     }
   },
   "achievements": {
-    "label": "// erfolge",
-    "heading1": "Skirennlauf &",
-    "heading2": "Erfolge.",
-    "stats": {
-      "saisons": "Saisons",
-      "dslSilber": "DSL Silber",
-      "teamEntry": "Verbandseintritt",
-      "passion": "Leidenschaft"
-    },
+    "title": "Erfolge im Skirennlauf",
+    "subtext": "Mit 6 Jahren bin ich in den Bezirk SSV Nord eingestiegen. Seit 2025 fahre ich im Ski Team Seibelseckle.",
+    "photoAlt": "Das Ski Team Seibelseckle feiert mit Pokalen im Schnee",
     "items": {
       "a2026": {
-        "title": "2. Platz Deutsche Ski Liga",
-        "badge": "Silber",
-        "desc": "Zweiten Platz in der Teamwertung der Deutschen Ski Liga verteidigt.",
-        "detail": "Deutsche Ski Liga · Teamwertung"
+        "period": "2026",
+        "title": "2. Platz, Deutsche Ski Liga",
+        "desc": "Den zweiten Platz in der Teamwertung haben wir verteidigt."
       },
       "a2025": {
-        "title": "2. Platz Deutsche Ski Liga",
-        "badge": "Silber",
-        "desc": "Großer Erfolg auf nationaler Ebene.",
-        "detail": "Deutsche Ski Liga · Teamwertung"
+        "period": "2025",
+        "title": "2. Platz, Deutsche Ski Liga",
+        "desc": "Silber in der Teamwertung auf nationaler Ebene."
       },
       "seibelseckle": {
+        "period": "Seit 2025",
         "title": "Ski Team Seibelseckle",
-        "badge": "Aktiv",
-        "desc": "Training und Wettkämpfe im Ski Team Seibelseckle.",
-        "detail": "Skirennlauf · Schwarzwald"
+        "desc": "Training und Wettkämpfe mit dem Team aus dem Schwarzwald."
       },
       "ssvNord": {
+        "period": "2013 bis 2025",
         "title": "Bezirk SSV Nord",
-        "badge": "Start der Rennkarriere",
-        "desc": "Mit 6 Jahren beigetreten. Über ein Jahrzehnt Grundstein für die Rennkarriere.",
-        "detail": "Grundlagen & Renntraining"
+        "desc": "Hier habe ich über ein Jahrzehnt trainiert und meine ersten Rennen bestritten."
       }
     }
   },
   "resume": {
-    "label": "// werdegang",
-    "heading1": "Erfahrung &",
-    "heading2": "Ausbildung.",
-    "upcoming": "BEVORSTEHEND",
-    "current": "AKTUELL",
-    "labels": {
-      "experience": "// erfahrung",
-      "education": "// ausbildung",
-      "skills": "// skills"
-    },
+    "title": "Werdegang",
+    "experienceTitle": "Berufserfahrung",
+    "educationTitle": "Ausbildung",
+    "skillsTitle": "Kenntnisse",
     "experience": {
       "dhbw": {
+        "period": "Seit September 2026",
         "title": "Dualer Student Wirtschaftsinformatik",
-        "desc": "Duales Studium mit Schwerpunkt Application Management – Praxisphasen bei der SV Informatik im Wechsel mit dem Studium an der DHBW Stuttgart."
+        "org": "SV Informatik GmbH, Region Stuttgart",
+        "desc": "Praxisphasen im Application Management im Wechsel mit dem Studium an der DHBW Stuttgart."
       },
       "sportStall": {
-        "title": "Minijob Kassierer & Verkauf",
+        "period": "Seit November 2025",
+        "title": "Minijob in Kasse und Verkauf",
+        "org": "Sport Stall, Urs und Kai Frohnmaier GbR",
         "desc": "Kassenführung und Kundenberatung im Wintersport-Einzelhandel."
       },
       "ssc": {
+        "period": "Juni 2025",
         "title": "Praktikum",
-        "desc": "Entwicklung einer IT-Puzzle-Plattform zum Bewerber-Testing mit JavaScript und Node.js."
+        "org": "SSC-Services GmbH, Böblingen",
+        "desc": "Entwicklung eines IT-Rätselspiels für Bewerbertests mit JavaScript und Node.js."
       },
       "gww": {
+        "period": "Mai 2022",
         "title": "Sozialpraktikum",
+        "org": "GWW Gemeinnützige Werkstätten und Wohnstätten GmbH, Herrenberg",
         "desc": "Arbeit mit Menschen mit Beeinträchtigungen in sozialen Einrichtungen."
       }
     },
     "education": {
       "dhbw": {
-        "title": "B.Sc. Wirtschaftsinformatik (Duales Studium)",
-        "desc": "Studium in der Region Stuttgart mit Schwerpunkten wie Java und Betriebswirtschaft."
+        "period": "Seit Oktober 2026",
+        "title": "B.Sc. Wirtschaftsinformatik, duales Studium",
+        "org": "DHBW Stuttgart",
+        "desc": "Schwerpunkte sind unter anderem Java und Betriebswirtschaft."
       },
       "abitur": {
+        "period": "2023 bis 2026",
         "title": "Allgemeine Hochschulreife (Abitur)",
-        "desc": "Seminarkurs im Bereich KI (Blackjack-Algorithmus)."
+        "org": "Berufliches Schulzentrum Leonberg",
+        "desc": "Seminarkurs im Bereich KI mit dem Projekt Blackjack AI."
       },
       "gymnasium": {
+        "period": "2017 bis 2023",
         "title": "Gymnasium",
-        "desc": "Schulische Grundausbildung mit Sport-Profil."
+        "org": "Maria-von-Linden-Gymnasium",
+        "desc": "Schulische Grundausbildung mit Sportprofil."
       }
     },
     "skills": {
-      "soft": {
-        "teamwork": "Teamarbeit",
-        "discipline": "Disziplin",
-        "problemSolving": "Problemlösung",
-        "initiative": "Eigeninitiative"
-      }
+      "web": "Web",
+      "backend": "Backend",
+      "tools": "Werkzeuge",
+      "soft": "Persönlich",
+      "teamwork": "Teamarbeit",
+      "discipline": "Disziplin",
+      "problemSolving": "Problemlösung",
+      "initiative": "Eigeninitiative"
     }
-  },
-  "impressum": {
-    "title": "Impressum",
-    "back": "Zurück zur Startseite"
   },
   "notFound": {
-    "title": "404 - Systemfehler",
-    "desc": "Das Terrain existiert nicht oder wurde verschoben.",
-    "back": "Zurück zur Basis"
+    "title": "Seite nicht gefunden",
+    "desc": "Unter dieser Adresse gibt es keine Seite. Vielleicht wurde sie verschoben oder der Link enthält einen Tippfehler.",
+    "back": "Zur Startseite"
   },
-  "secret": {
-    "prompt": "[sudo] Passwort für moris:",
-    "denied": "Zugriff verweigert. Berechtigungsstufe unzureichend.",
-    "granted": "Zugriff gewährt. Betrete eingeschränkte Zone...",
-    "decrypting": "Entschlüssle Daten...",
-    "decryptError": "Entschlüsselung fehlgeschlagen. Sitzung ungültig.",
-    "encrypted": "AES-256-GCM verschlüsselt",
-    "exit": "exit",
-    "sessionWarning": "Daten werden nur für diese Sitzung entschlüsselt. Beim Schließen des Tabs werden sie gelöscht.",
-    "dashboard": {
-      "title": "// finanz-dashboard",
-      "addModule": "Modul hinzufügen",
-      "layoutFull": "Vollbild",
-      "layoutSplit2": "2er Split",
-      "layoutSplit4": "4er Grid",
-      "layoutCustom": "Frei positionieren",
-      "closeModule": "Modul schließen",
-      "expandModule": "Erweitern",
-      "collapseModule": "Einklappen",
-      "floatModule": "Ablösen",
-      "dockModule": "Andocken",
-      "emptySlot": "Modul hierhin ziehen oder klicken zum Hinzufügen"
-    }
+  "render": {
+    "error": "Die 3D-Ansicht konnte nicht geladen werden. Oft blockiert ein Werbe- oder Tracking-Schutz den Zugriff auf Canvas."
   }
 }
