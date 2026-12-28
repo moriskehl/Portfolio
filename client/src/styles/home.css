@@ -185,6 +185,21 @@
   font-size: clamp(3.75rem, 20vw, 12rem);
   letter-spacing: -0.025em;
   line-height: 0.95;
+  white-space: nowrap;
+}
+
+.hero-typing::after {
+  content: "|";
+  margin-left: 0.05em;
+  color: var(--accent);
+  font-weight: 500;
+  animation: cursor-blink 0.75s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* About me */
