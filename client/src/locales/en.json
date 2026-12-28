@@ -19,7 +19,7 @@
   },
   "intro": {
     "title": "About me",
-    "bio": "I'm Moris. Since October 2026 I have been studying business informatics at DHBW Stuttgart. I spend the practical phases of my degree in application management at SV Informatik GmbH.",
+    "bio": "I'm Moris. Since October 2026 I have been studying business informatics at DHBW Stuttgart. I spend the practical phases of my degree in different departments at SV Informatik GmbH.",
     "bio2": "I have been on skis since I was two. Today I race for Ski Team Seibelseckle in the German Ski League.",
     "facts": {
       "study": "Degree",
@@ -129,7 +129,7 @@
         "period": "Since September 2026",
         "title": "Dual student in business informatics",
         "org": "SV Informatik GmbH, Stuttgart region",
-        "desc": "Practical phases in application management, alternating with studies at DHBW Stuttgart."
+        "desc": "Practical phases in different departments, alternating with studies at DHBW Stuttgart."
       },
       "sportStall": {
         "period": "Since November 2025",

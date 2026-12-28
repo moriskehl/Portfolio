@@ -19,7 +19,7 @@
   },
   "intro": {
     "title": "Über mich",
-    "bio": "Ich bin Moris und studiere seit Oktober 2026 Wirtschaftsinformatik an der DHBW Stuttgart. Die Praxisphasen verbringe ich bei der SV Informatik GmbH im Application Management.",
+    "bio": "Ich bin Moris und studiere seit Oktober 2026 Wirtschaftsinformatik an der DHBW Stuttgart. Die Praxisphasen verbringe ich in verschiedenen Abteilungen der SV Informatik GmbH.",
     "bio2": "Seit meinem dritten Lebensjahr stehe ich auf Ski. Heute starte ich mit dem Ski Team Seibelseckle in der Deutschen Ski Liga.",
     "facts": {
       "study": "Studium",
@@ -129,7 +129,7 @@
         "period": "Seit September 2026",
         "title": "Dualer Student Wirtschaftsinformatik",
         "org": "SV Informatik GmbH, Region Stuttgart",
-        "desc": "Praxisphasen im Application Management im Wechsel mit dem Studium an der DHBW Stuttgart."
+        "desc": "Praxisphasen in verschiedenen Abteilungen im Wechsel mit dem Studium an der DHBW Stuttgart."
       },
       "sportStall": {
         "period": "Seit November 2025",

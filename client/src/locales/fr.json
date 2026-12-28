@@ -19,7 +19,7 @@
   },
   "intro": {
     "title": "À propos",
-    "bio": "Je m'appelle Moris. Depuis octobre 2026, j'étudie l'informatique de gestion à la DHBW Stuttgart. J'effectue mes périodes en entreprise chez SV Informatik GmbH, dans la gestion d'applications.",
+    "bio": "Je m'appelle Moris. Depuis octobre 2026, j'étudie l'informatique de gestion à la DHBW Stuttgart. J'effectue mes périodes en entreprise dans différents services de SV Informatik GmbH.",
     "bio2": "Je skie depuis l'âge de deux ans. Aujourd'hui, je cours avec le Ski Team Seibelseckle dans la Ligue allemande de ski.",
     "facts": {
       "study": "Études",
@@ -129,7 +129,7 @@
         "period": "Depuis septembre 2026",
         "title": "Étudiant en alternance en informatique de gestion",
         "org": "SV Informatik GmbH, région de Stuttgart",
-        "desc": "Périodes en entreprise dans la gestion d'applications, en alternance avec les études à la DHBW Stuttgart."
+        "desc": "Périodes en entreprise dans différents services, en alternance avec les études à la DHBW Stuttgart."
       },
       "sportStall": {
         "period": "Depuis novembre 2025",
