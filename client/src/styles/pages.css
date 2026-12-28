@@ -120,28 +120,13 @@
 
 /* Preview */
 
-.preview-poster {
-  display: block;
-  max-width: 20rem;
-  margin-top: 2rem;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-large);
-  background: var(--surface);
-}
-
-.preview-poster img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .preview-frame {
   margin-top: 3rem;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-large);
   background: var(--surface);
+  container-type: inline-size;
 }
 
 .preview-bar {
@@ -165,15 +150,28 @@
 .preview-switch {
   display: flex;
   gap: 4px;
+  margin-left: auto;
 }
 
 .preview-switch button {
-  min-height: 2.25rem;
-  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
   border-radius: var(--radius);
   color: var(--text-muted);
   font-size: 0.9375rem;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview-switch button:active {
+  background: var(--surface-strong);
 }
 
 .preview-switch button[aria-pressed="true"] {
@@ -187,37 +185,70 @@
   }
 }
 
+/* Phones: no room for the address next to the switch. */
+@container (max-width: 28rem) {
+  .preview-address {
+    display: none;
+  }
+
+  .preview-bar {
+    padding-left: 0.5rem;
+  }
+
+  .preview-switch,
+  .preview-switch button {
+    flex: 1;
+  }
+}
+
 .preview-stage {
   display: grid;
   place-items: center;
-  aspect-ratio: 1280 / 800;
   overflow: hidden;
+}
+
+.preview-stage.preview-landscape {
+  height: calc(100cqw * 528 / 844);
+}
+
+/* Capped, so there is always page left to scroll with the thumb. */
+.preview-stage.preview-portrait {
+  height: min(72svh, 200cqw, 780px);
 }
 
 .preview-screen {
-  --view-width: 1280px;
-  --view-height: 800px;
+  width: min(100cqw, 1280px);
+  height: 100%;
   grid-area: 1 / 1;
-  width: calc(var(--view-width) * var(--scale));
-  height: calc(var(--view-height) * var(--scale));
-  min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--poster, none) center / cover;
+  background: var(--poster) top / cover;
 }
 
-.preview-mobile {
-  --view-width: 390px;
-  --view-height: 780px;
+.preview-portrait .preview-screen {
+  width: min(100cqw, 390px);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+/* Wide: both shapes share one height, so nothing below moves when switching. */
+@container (min-width: 700px) {
+  .preview-stage.preview-landscape,
+  .preview-stage.preview-portrait {
+    --stage-height: min(800px, 62.5cqw, max(80svh, 20rem));
+    height: var(--stage-height);
+  }
+
+  .preview-portrait .preview-screen {
+    --screen-height: min(var(--stage-height), 780px, 80svh);
+    width: clamp(300px, var(--screen-height) * 390 / 640, 390px);
+    height: var(--screen-height);
+  }
 }
 
 .preview-screen iframe {
-  width: var(--view-width);
-  height: var(--view-height);
   max-width: none;
   border: 0;
   opacity: 0;
-  transform: scale(var(--scale));
   transform-origin: 0 0;
 }
 

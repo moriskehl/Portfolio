@@ -30,6 +30,9 @@ done
 check "login page 200" test "$(status "$A/login.php")" = 200
 get -o "$TMP/login" "$A/login.php"
 check "login page shows the demo login" grep -q "abiball-demo" "$TMP/login"
+check "Bootstrap comes from this server" test "$(status "$A/assets/vendor/bootstrap.min.css")$(grep -c cdn.jsdelivr "$TMP/login")" = 2000
+get -o "$TMP/landing" "$A/index.php"
+check "countdown ends in 30 days at 18:00" grep -q "getDate() + 30)).setHours(18, 0, 0, 0)" "$TMP/landing"
 
 check "login with the demo code leads to the dashboard" test "$(get -o /dev/null -w '%{redirect_url}' \
     --data-urlencode "_csrf=$(csrf "$TMP/login")" -d identifier=DEMO1S -d password=abiball-demo "$A/login.php")" = "$A/dashboard.php"

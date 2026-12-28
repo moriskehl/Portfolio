@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
-const WIDE = "(min-width: 1024px)";
-const SIZES = { desktop: [1280, 800], mobile: [390, 780] } as const;
-const MODES = ["desktop", "mobile"] as const;
+const MODES = ["landscape", "portrait"] as const;
+const POSTERS = { landscape: "desktop", portrait: "mobile" };
+const ICONS = {
+  landscape: { x: 2, y: 5, width: 16, height: 10 },
+  portrait: { x: 5, y: 2, width: 10, height: 16 },
+};
 
 export default function ProjectPreview({
   title,
@@ -15,48 +18,24 @@ export default function ProjectPreview({
   poster: string;
 }) {
   const { t } = useTranslation();
-  const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
-  const [mode, setMode] = useState<(typeof MODES)[number]>("desktop");
-  const [stageSize, setStageSize] = useState([0, 0]);
-  const stage = useRef<HTMLDivElement>(null);
+  // Read once: after the first render only the buttons change the shape.
+  const [mode, setMode] = useState<(typeof MODES)[number]>(() =>
+    matchMedia("(min-width: 768px)").matches ? "landscape" : "portrait"
+  );
+  const [[width, height], setSize] = useState([0, 0]);
+  const screen = useRef<HTMLDivElement>(null);
   const label = t("projects.previewOf", { title });
-  const [width, height] = SIZES[mode];
-  const scale = Math.min(1, stageSize[0] / width, stageSize[1] / height);
+  // Narrow screens get a smaller landscape view, so the text stays readable.
+  const viewWidth = mode === "portrait" ? 390 : width < 700 ? 844 : 1280;
+  const scale = width / viewWidth;
 
   useEffect(() => {
-    const query = matchMedia(WIDE);
-    const update = () => setWide(query.matches);
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (!stage.current) return;
     const observer = new ResizeObserver(([entry]) =>
-      setStageSize([entry.contentRect.width, entry.contentRect.height])
+      setSize([entry.contentRect.width, entry.contentRect.height])
     );
-    observer.observe(stage.current);
+    observer.observe(screen.current!);
     return () => observer.disconnect();
-  }, [wide]);
-
-  if (!wide) {
-    return (
-      <a
-        className="preview-poster"
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src={`${poster}-mobile.webp`}
-          width={390}
-          height={780}
-          alt={label}
-          loading="lazy"
-        />
-      </a>
-    );
-  }
+  }, []);
 
   return (
     <div className="preview-frame">
@@ -74,18 +53,29 @@ export default function ProjectPreview({
               aria-pressed={mode === value}
               onClick={() => setMode(value)}
             >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <rect {...ICONS[value]} rx="2" />
+              </svg>
               {t(`projects.${value}`)}
             </button>
           ))}
         </div>
       </div>
-      <div className="preview-stage" ref={stage}>
+      <div className={`preview-stage preview-${mode}`}>
         <div
-          className={`preview-screen preview-${mode}`}
+          className="preview-screen"
+          ref={screen}
           style={
             {
-              "--scale": scale,
-              "--poster": `url(${poster}-${mode}.webp)`,
+              "--poster": `url(${poster}-${POSTERS[mode]}.webp)`,
             } as CSSProperties
           }
         >
@@ -93,6 +83,11 @@ export default function ProjectPreview({
             src={url}
             title={label}
             loading="lazy"
+            style={{
+              width: viewWidth,
+              height: scale ? height / scale : 0,
+              transform: `scale(${scale})`,
+            }}
             onLoad={event =>
               event.currentTarget.classList.add("preview-loaded")
             }
