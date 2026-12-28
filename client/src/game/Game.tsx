@@ -6,9 +6,9 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
-  ArrowUp,
   Maximize2,
   Minimize2,
   X,
@@ -28,7 +28,7 @@ type Scene = Awaited<ReturnType<typeof createScene>>;
 
 const ACTIONS: [Action, typeof ArrowLeft][] = [
   ["left", ArrowLeft],
-  ["schuss", ArrowUp],
+  ["schuss", ArrowDown],
   ["right", ArrowRight],
 ];
 const KEYS: Record<string, Action> = {
@@ -38,6 +38,8 @@ const KEYS: Record<string, Action> = {
   KeyD: "right",
   ArrowUp: "schuss",
   KeyW: "schuss",
+  ArrowDown: "schuss", // down the screen is downhill
+  KeyS: "schuss",
 };
 
 const clock = (s: number) =>
@@ -256,14 +258,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
       else held.delete(event.code);
       sync();
     };
-    const bind = [
-      ...Object.keys(KEYS),
-      "Space",
-      "Enter",
-      "Escape",
-      "KeyP",
-      "ArrowDown",
-    ];
+    const bind = [...Object.keys(KEYS), "Space", "Enter", "Escape", "KeyP"];
     const unbindDown = tinykeys(
       window,
       Object.fromEntries(bind.map(k => [k, down])),
@@ -309,7 +304,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
       if (disposed) return made.dispose();
       scene = made;
       scene.setCourse(run.course, discipline);
-      resized.observe(stage.current!);
+      resized.observe(canvas.current!);
     });
     // for scripted test runs only, removed from the normal build
     if (import.meta.env.VITE_SKI_TEST)

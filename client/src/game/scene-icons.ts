@@ -18,14 +18,15 @@ const J = new Float32Array(64);
 let sinT = 0;
 let cosT = 1;
 
-/** skier space (right, up, forward) in body heights -> screen offset, seen from behind and above */
+/** skier space (right, up, forward) in body heights -> screen offset, seen from the front and above.
+ *  "Right" is right on screen, so steering right goes right. */
 function put(i: number, x: number, y: number, z: number, roll: number) {
   const c = Math.cos(roll);
   const s = Math.sin(roll);
   const rx = x * c + y * s;
   const ry = y * c - x * s;
   J[i * 2] = rx * cosT + z * sinT;
-  J[i * 2 + 1] = -(ry * 0.9 + (z * cosT - rx * sinT) * 0.52);
+  J[i * 2 + 1] = (z * cosT - rx * sinT) * 0.52 - ry * 0.9;
 }
 
 // joint numbers; right side is left + 1
@@ -72,7 +73,7 @@ function pose({ theta, lean, crouch }: Pose) {
   const upper = (i: number, x: number, y: number, z: number) => {
     put(i, x, y, z, body);
     J[i * 2] += hipX * cosT;
-    J[i * 2 + 1] += -hipUp * 0.9 + hipX * sinT * 0.52;
+    J[i * 2 + 1] -= hipUp * 0.9 + hipX * sinT * 0.52;
   };
   for (let side = 0; side < 2; side++) {
     const d = side ? 1 : -1;
@@ -114,6 +115,8 @@ function pose({ theta, lean, crouch }: Pose) {
 type Part = [width: number, gap: boolean, ...joints: number[]];
 // back to front; "gap" cuts a thin line of snow around a part where it crosses another, as the icon set does
 const PARTS: Part[] = [
+  [0.034, false, HAND, POLE],
+  [0.034, false, HAND + 1, POLE + 1],
   [0.052, false, SKI_TAIL, SKI_BEND, SKI_TIP],
   [0.052, false, SKI_TAIL + 1, SKI_BEND + 1, SKI_TIP + 1],
   [0.12, true, BOOT, FOOT],
@@ -124,8 +127,6 @@ const PARTS: Part[] = [
   [0.1, false, SHOULDER, SHOULDER + 1],
   [0.09, false, SHOULDER, ELBOW],
   [0.09, false, SHOULDER + 1, ELBOW + 1],
-  [0.034, false, HAND, POLE],
-  [0.034, false, HAND + 1, POLE + 1],
   [0.09, true, ELBOW, HAND],
   [0.09, true, ELBOW + 1, HAND + 1],
 ];
@@ -180,6 +181,13 @@ export function drawSkier(
   g.arc(hx, hy, 0.125 * size, 0, Math.PI * 2);
   g.fillStyle = ink;
   g.fill();
+  // goggles: he looks at you
+  g.strokeStyle = snow;
+  g.lineWidth = size * 0.06;
+  g.beginPath();
+  g.moveTo(hx - size * 0.055, hy + size * 0.02);
+  g.lineTo(hx + size * 0.055, hy + size * 0.02);
+  g.stroke();
 }
 
 /** Upright pole standing at (x, y); tip is the knock-over angle. */

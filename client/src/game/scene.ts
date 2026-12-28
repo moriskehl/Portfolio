@@ -1,6 +1,6 @@
 /*
- * The slope on a 2D canvas, seen from behind and above at 60 degrees. The camera never turns.
- * Downhill (sim +y) is up on screen. Icons and the skier figure are in scene-icons.ts.
+ * The slope on a 2D canvas, seen from below and above at 60 degrees: the skier comes towards the
+ * camera, which never turns. Downhill (sim +y) is down on screen. Icons and the skier figure are in scene-icons.ts.
  */
 import alea from "alea";
 import {
@@ -16,8 +16,9 @@ import { EVENT, type Course, type Disc, type State } from "./sim";
 type Theme = "dark" | "light";
 
 const TILT = Math.sin(Math.PI / 3); // ground distances shortened by the 60 degree view
-const SKIER_Y = 0.64; // from the top
-const AHEAD = { sl: 22, gs: 40 }; // metres visible ahead, before the speed zoom
+const SKIER_Y = 0.38; // from the top: the rest of the height shows what is coming
+const NEARER = 0.24; // the lower edge is this much closer to the camera than the skier
+const AHEAD = { sl: 17, gs: 31 }; // metres visible ahead, before the speed zoom
 const POINTS = 220; // track samples
 const STEP = 0.4; // metres between them
 const DOTS = 120;
@@ -128,7 +129,7 @@ export async function createScene(
     const edge = half * 1.3; // where the trees begin
     const random = alea(`trees-${d}`);
     const list: number[] = [];
-    for (let y = next.finishY + 90; y > -40; y -= 3.4) {
+    for (let y = -40; y < next.finishY + 90; y += 3.4) {
       for (const side of [-1, 1]) {
         if (random() > 0.3) continue;
         list.push(
@@ -150,9 +151,9 @@ export async function createScene(
   }
 
   // ground position -> screen; depth() is the size factor there
-  const depth = (wy: number) => 1 / Math.max(0.5, 1 + (wy - camY) * persp);
+  const depth = (wy: number) => 1 / Math.max(0.5, 1 - (wy - camY) * persp);
   const sx = (wx: number, wy: number) => W / 2 + (wx - camX) * ppm * depth(wy);
-  const sy = (wy: number) => H * SKIER_Y - (wy - camY) * TILT * ppm * depth(wy);
+  const sy = (wy: number) => H * SKIER_Y + (wy - camY) * TILT * ppm * depth(wy);
 
   function icon(path: Path2D, x: number, y: number, size: number) {
     g.save();
@@ -282,13 +283,9 @@ export async function createScene(
     const d = depth(it.y);
     const y = sy(it.y);
     const age = hitAt[i] < 0 ? Infinity : time - hitAt[i];
-    // a passed gate steps back at once: it stands nearer than the skier and must not hide him
+    // passed gates fade, the coming ones are what counts
     const fade =
-      i >= passed
-        ? 1
-        : age < 1
-          ? 0.65
-          : 0.3 - 0.12 * clamp((camY - it.y) / 5, 0, 1);
+      i >= passed ? 1 : 0.35 + 0.65 * Math.exp(Math.min(0, it.y - camY) / 3);
     const colour = it.red ? red : blue;
     g.fillStyle = g.strokeStyle = colour;
     const size = unit * d;
@@ -470,8 +467,8 @@ export async function createScene(
       dt
     );
     const zoom = opts.reducedMotion ? 1 : 1 + 0.07 * stretch;
-    ppm = (0.963 * H) / (ahead * zoom);
-    persp = (0.315 * ppm) / H;
+    persp = NEARER / (ahead * zoom);
+    ppm = (H * (1 - SKIER_Y) * (1 - NEARER)) / (ahead * zoom * TILT);
     unit = clamp(Math.min(H * 0.125, W * 0.17), 48, 84);
     camY = y;
 
@@ -491,19 +488,19 @@ export async function createScene(
     g.lineCap = "round";
     g.lineJoin = "round";
 
-    const yMin = y - (0.45 * H) / ppm - 4;
-    const yMax = y + ahead * 2.6;
+    const yMin = y - ahead * 1.5;
+    const yMax = y + ahead * 1.5;
     ground(yMin, yMax);
     guide(yMin, yMax);
     tracks(x, y, theta, cur.load);
     startAndFinish(yMin, yMax);
-    forest(y, yMax);
+    forest(yMin, y);
 
-    // far gates first, then the skier, then what he has passed
+    // from far to near: what he has passed, then the skier, then the coming gates
     const gates = course.gates;
-    let i = gates.length - 1;
-    for (; i >= 0 && gates[i].y > y; i--)
-      if (gates[i].y < yMax) gate(i, cur.gate);
+    let i = 0;
+    for (; i < gates.length && gates[i].y <= y; i++)
+      if (gates[i].y > yMin) gate(i, cur.gate);
 
     // snow off the outer ski, by edge and load
     if (running && Math.abs(cur.edge) > 0.3 && dt > 0) {
@@ -529,8 +526,8 @@ export async function createScene(
     particles(dt);
     drawSkier(g, sx(x, y), sy(y), unit, pose, ink, snow);
 
-    for (; i >= 0 && gates[i].y > yMin; i--) gate(i, cur.gate);
-    forest(yMin, y);
+    for (; i < gates.length && gates[i].y < yMax; i++) gate(i, cur.gate);
+    forest(y, yMax);
   }
 
   colours();

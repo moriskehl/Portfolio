@@ -65,8 +65,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* the canvas would cover an outline on the stage itself */
 .game-stage:focus-visible {
-  outline-offset: -3px;
+  outline: none;
+}
+
+.game:has(.game-stage:focus-visible) {
+  border-color: var(--accent);
 }
 
 .game-stage canvas {
@@ -80,7 +85,7 @@
 @media (max-width: 40rem) {
   .game-stage {
     aspect-ratio: auto;
-    height: min(72svh, 150cqw);
+    height: min(100svh - 10rem, 180cqw);
   }
 }
 
@@ -137,6 +142,11 @@
   text-shadow: 0 0 6px var(--bg);
 }
 
+/* the result repeats the time, and the finish flags stand here on a phone */
+.game-stage:has(.game-result) .game-hud {
+  visibility: hidden;
+}
+
 .game-time {
   display: block;
   font-size: 2.25rem;
@@ -168,10 +178,10 @@
   justify-items: end;
 }
 
-/* Above the skier, who is at about two thirds of the height */
+/* Below the skier, who is at a good third of the height */
 .game-message {
   position: absolute;
-  top: 24%;
+  top: 48%;
   left: 50%;
   display: grid;
   justify-items: center;
@@ -195,6 +205,13 @@
 .game-result {
   font-size: 2.5rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* the buttons get their own strip, so no gate comes up from under them */
+@media (min-height: 32.01rem), (orientation: portrait) {
+  .game-stage:has(.game-pad) canvas {
+    height: calc(100% - 5.5rem);
+  }
 }
 
 .game-pad {
@@ -242,10 +259,6 @@
   .game-pad button:nth-child(2) {
     order: 1;
     margin-left: auto;
-  }
-
-  .game-message {
-    top: 0.25rem;
   }
 }
 
