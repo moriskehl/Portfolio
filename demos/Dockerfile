@@ -11,6 +11,9 @@ RUN cp src/app/ssc-logo.svg public/ \
  && sed -i "s#https://pngfile\.net/[^\"]*#$p/trophaee.png#" src/app/erlebnis/7/page.tsx \
  && sed -i "s#https://[^\"]*ssc-logo[^\"]*#$p/ssc-logo.svg#" src/components/Header.tsx \
  && ! grep -rnE 'src="https?:' src
+# Tailwind 4 needs this line so that dark: follows the site's own switch and not the device setting.
+RUN sed -i '1a @custom-variant dark (\&:where(.dark, .dark *));' src/app/globals.css \
+ && grep -qF '@custom-variant dark (&:where(.dark, .dark *));' src/app/globals.css
 # The heading is wider than a phone screen.
 RUN sed -i 's/text-4xl md:text-5xl font-bold mb-4 text-center/text-2xl sm:text-4xl md:text-5xl font-bold mb-4 text-center/' src/app/page.tsx \
  && grep -q 'text-2xl sm:text-4xl' src/app/page.tsx
