@@ -22,6 +22,8 @@ pnpm start    # gebaute Version auf Port 3000
 
 Alle Texte stehen in `client/src/locales`. Jeder Schlüssel muss in allen drei Sprachen vorhanden sein.
 
+Das Bergpanorama im Footer zeigt die Allgäuer Alpen von Sonthofen aus. `scripts/skyline.py` berechnet es aus den [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) von Mapzen ([Quellen der Höhendaten](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)).
+
 ## Projekt-Demos
 
 Die Vorschauen auf der Projektseite sind echte, bedienbare Anwendungen. Beide laufen in einem Docker-Container:

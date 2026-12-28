@@ -8,10 +8,10 @@ export default function Intro() {
   return (
     <section id="intro" className="wrap intro">
       <img
-        src="/headshot.jpg"
+        src="/headshot.webp"
         alt={t("intro.photoAlt")}
-        width={1024}
-        height={1024}
+        width={704}
+        height={704}
         loading="lazy"
       />
       <div>

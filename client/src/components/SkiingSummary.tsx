@@ -7,7 +7,9 @@ export default function SkiingSummary() {
   return (
     <section id="skiing-summary" className="skiing">
       <img
-        src="/ski.jpg"
+        src="/ski.webp"
+        srcSet="/ski-small.webp 900w, /ski.webp 2000w"
+        sizes="100vw"
         alt={t("skiingSummary.photoAlt")}
         width={2000}
         height={1327}

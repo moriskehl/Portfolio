@@ -21,6 +21,9 @@
   --button: #2f6fe4;
   --button-hover: #2560cc;
   --nav-bg: rgb(19 26 34 / 0.92);
+  --sky-high: #1f3a57;
+  --sky-low: #6f9dca;
+  --ridge-near: #0f161e;
   --radius: 6px;
   --radius-large: 10px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -42,6 +45,9 @@
   --button: #1f5fd0;
   --button-hover: #194fb0;
   --nav-bg: rgb(239 243 246 / 0.92);
+  --sky-high: #c3dcef;
+  --sky-low: #7db4e0;
+  --ridge-near: #ffffff;
   color-scheme: light;
 }
 

@@ -13,7 +13,6 @@ export default function Resume() {
     web: ["HTML/CSS", "JavaScript", "React", "TypeScript", "Node.js", "PHP"],
     backend: ["Java", "Python", "MySQL", "REST APIs"],
     tools: ["Git", "VS Code", "Vite", "Three.js"],
-    soft: ["teamwork", "discipline", "problemSolving", "initiative"].map((key) => t(`resume.skills.${key}`)),
   };
 
   return (

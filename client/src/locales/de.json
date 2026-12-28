@@ -12,15 +12,10 @@
     "themeDark": "Dunkles Design einschalten",
     "language": "Sprache"
   },
-  "hero": {
-    "statement": "Ich studiere Wirtschaftsinformatik im dualen Studium, entwickle Webanwendungen und fahre Skirennen.",
-    "ctaProjects": "Projekte ansehen",
-    "ctaCv": "Werdegang ansehen"
-  },
   "intro": {
     "title": "Über mich",
     "bio": "Ich bin Moris und studiere seit Oktober 2026 Wirtschaftsinformatik an der DHBW Stuttgart. Die Praxisphasen verbringe ich in verschiedenen Abteilungen der SV Informatik GmbH.",
-    "bio2": "Seit meinem dritten Lebensjahr stehe ich auf Ski. Heute starte ich mit dem Ski Team Seibelseckle in der Deutschen Ski Liga.",
+    "bio2": "Auf Ski stehe ich, seit ich zwei bin.",
     "facts": {
       "study": "Studium",
       "studyValue": "Wirtschaftsinformatik, DHBW Stuttgart",
@@ -35,13 +30,13 @@
   },
   "skiingSummary": {
     "title": "Skirennlauf",
-    "desc": "Ich fahre aktiv Rennen im Ski Team Seibelseckle. In der Teamwertung der Deutschen Ski Liga sind wir 2025 und 2026 jeweils Zweiter geworden.",
+    "desc": "Ich starte für das Ski Team Seibelseckle in der Deutschen Ski Liga. 2025 und 2026 sind wir dort Zweite geworden.",
     "cta": "Erfolge ansehen",
     "photoAlt": "Moris Kehl bei einem Skirennen"
   },
   "codingSummary": {
     "title": "Software",
-    "desc": "In Schule und Praktikum sind bisher ein Portal für unseren Abiball, ein Rätselspiel für Bewerber und eine Blackjack-Analyse mit Bilderkennung entstanden.",
+    "desc": "Für unseren Abiball habe ich das Ticketportal gebaut, im Praktikum ein Rätselspiel für Bewerber. Beides kannst du hier ausprobieren.",
     "cta": "Projekte ansehen",
     "posts": "Beiträge auf LinkedIn",
     "prev": "Vorheriger Beitrag",
@@ -50,16 +45,12 @@
   },
   "contact": {
     "title": "Kontakt",
-    "subtext": "Schreib mir gern eine E-Mail, wenn du Fragen zu einem Projekt hast oder mit mir zusammenarbeiten möchtest.",
-    "location": "Standort",
-    "locationValue": "Stuttgart, Deutschland",
-    "status": "Aktuell",
-    "statusValue": "Dualer Student bei der SV Informatik GmbH",
+    "subtext": "Schreib mir einfach eine E-Mail.",
     "profiles": "Profile"
   },
   "projects": {
     "title": "Projekte",
-    "subtext": "Die Vorschauen sind bedienbar und laufen auf meinem eigenen Server.",
+    "subtext": "Die Projekte laufen auf meinem Server zu Hause. Du kannst sie direkt hier ausprobieren.",
     "open": "Vollbild öffnen",
     "source": "Quellcode ansehen",
     "desktop": "Desktop",
@@ -89,7 +80,7 @@
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "Juni 2025",
-      "desc": "Rätselspiel im Browser nach dem Prinzip eines Escape Rooms, entstanden in meinem Praktikum bei SSC-Services. Bewerber lösen Logikaufgaben und entschlüsseln Codes und zeigen so ihr technisches Verständnis."
+      "desc": "Escape Room im Browser, gebaut in meinem Praktikum bei SSC-Services. Bewerber lösen Logikaufgaben und knacken Codes."
     }
   },
   "achievements": {
@@ -100,22 +91,22 @@
       "a2026": {
         "period": "2026",
         "title": "2. Platz, Deutsche Ski Liga",
-        "desc": "Den zweiten Platz in der Teamwertung haben wir verteidigt."
+        "desc": "Teamwertung, wie im Jahr davor."
       },
       "a2025": {
         "period": "2025",
         "title": "2. Platz, Deutsche Ski Liga",
-        "desc": "Silber in der Teamwertung auf nationaler Ebene."
+        "desc": "Teamwertung."
       },
       "seibelseckle": {
         "period": "Seit 2025",
         "title": "Ski Team Seibelseckle",
-        "desc": "Training und Wettkämpfe mit dem Team aus dem Schwarzwald."
+        "desc": "Mein Team aus dem Schwarzwald."
       },
       "ssvNord": {
         "period": "2013 bis 2025",
         "title": "Bezirk SSV Nord",
-        "desc": "Hier habe ich über ein Jahrzehnt trainiert und meine ersten Rennen bestritten."
+        "desc": "Hier bin ich meine ersten Rennen gefahren."
       }
     }
   },
@@ -173,12 +164,7 @@
     "skills": {
       "web": "Web",
       "backend": "Backend",
-      "tools": "Werkzeuge",
-      "soft": "Persönlich",
-      "teamwork": "Teamarbeit",
-      "discipline": "Disziplin",
-      "problemSolving": "Problemlösung",
-      "initiative": "Eigeninitiative"
+      "tools": "Werkzeuge"
     }
   },
   "notFound": {

@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "wouter";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTheme } from "../contexts/ThemeContext";
-import AsciiMountain from "./AsciiMountain";
+
+// Three.js is large, so the text does not wait for it
+const AsciiMountain = lazy(() => import("./AsciiMountain"));
 
 export default function Hero() {
-  const { t } = useTranslation();
   const { theme } = useTheme();
   const [loaded, setLoaded] = useState(false);
 
@@ -17,22 +16,15 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className={`hero-mountain ${loaded ? "is-loaded" : ""}`}>
-        <AsciiMountain
-          onLoad={() => setLoaded(true)}
-          light={theme === "light"}
-        />
+        <Suspense>
+          <AsciiMountain
+            onLoad={() => setLoaded(true)}
+            light={theme === "light"}
+          />
+        </Suspense>
       </div>
       <div className="wrap hero-text">
         <h1>Moris Kehl</h1>
-        <p>{t("hero.statement")}</p>
-        <div className="hero-actions">
-          <Link href="/projects" className="button">
-            {t("hero.ctaProjects")}
-          </Link>
-          <Link href="/cv" className="button button-quiet">
-            {t("hero.ctaCv")}
-          </Link>
-        </div>
       </div>
     </section>
   );

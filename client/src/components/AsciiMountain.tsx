@@ -98,7 +98,7 @@ const DEFAULTS: Controls = {
 const SHIFT_X = 0.23;
 
 const MOBILE_BREAKPOINT = 768;
-const MOBILE = { scaleMult: 0.62, posX: 0, posY: -0.62 };
+const MOBILE = { scaleMult: 0.62, posX: 0, posY: -0.35 };
 
 function placeMesh(mesh: THREE.Mesh, c: Controls, bbox: THREE.Box3, isMobile: boolean) {
   const s = c.scale * (isMobile ? MOBILE.scaleMult : 1);
@@ -217,7 +217,7 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
       grid = Array.from({ length: ROWS }, () =>
         Array.from({ length: COLS }, () => ({
           token: " ",
-          nextRefresh: now + Math.random() * cc.tokenStagger,
+          nextRefresh: now + Math.random() * 1500,
         }))
       );
     };
@@ -246,7 +246,9 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
     let animId: number;
     let loaded = false;
     let lastRenderTime = 0;
-    const frameInterval = 1000 / 30; // 30 FPS
+    const frameInterval = 1000 / 30;
+    const idleInterval = 1000 / 10; // the slow spin does not need more
+    let lastScroll = -1;
 
     const tick = () => {
       animId = requestAnimationFrame(tick);
@@ -255,9 +257,11 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
       const currentTime = performance.now();
       const delta = currentTime - lastRenderTime;
 
-      if (delta < frameInterval) return;
+      const interval = window.scrollY === lastScroll ? idleInterval : frameInterval;
+      if (delta < interval) return;
 
-      lastRenderTime = currentTime - (delta % frameInterval);
+      lastRenderTime = currentTime - (delta % interval);
+      lastScroll = window.scrollY;
 
       const cc = ctrlRef.current;
       // Scroll-driven Y rotation: map scroll progress (0 to 1) to a full 360° turn
@@ -302,7 +306,7 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
 
       const isLight = lightRef2.current;
 
-      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
+      ctx.clearRect(0, 0, COLS * cc.cellW + cc.cellW, ROWS * cc.rowH + cc.rowH);
       ctx.font = `${cc.fontSize}px monospace`;
       ctx.textBaseline = "top";
 
@@ -318,9 +322,6 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
 
           ctx.fillStyle = glyphColor(lum, cc.brightness, isLight);
           ctx.fillText(cell.token, x, r * cc.rowH);
-          const tokenW = ctx.measureText(cell.token).width;
-          const skipCols = Math.max(0, Math.floor(tokenW / cc.cellW) - 1);
-          if (skipCols > 0) c += skipCols;
         }
       }
     };
@@ -338,13 +339,13 @@ export default function AsciiMountain({ onPauseChange, onLoad, light = false }: 
       
       const dpr = window.devicePixelRatio || 1;
 
-      canvas2d.width = w * dpr;
-      canvas2d.height = h * dpr;
+      canvas2d.width = wActual * dpr;
+      canvas2d.height = hActual * dpr;
       canvas2d.style.width = `${wActual}px`;
       canvas2d.style.height = `${hActual}px`;
       
       const ctx = canvas2d.getContext("2d")!;
-      ctx.scale(dpr, dpr);
+      ctx.scale(dpr / virtualMult, dpr / virtualMult);
 
       buildGrid(w, h);
 

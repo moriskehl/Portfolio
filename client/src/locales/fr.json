@@ -12,15 +12,10 @@
     "themeDark": "Activer le thème sombre",
     "language": "Langue"
   },
-  "hero": {
-    "statement": "J'étudie l'informatique de gestion en alternance, je développe des applications web et je fais de la compétition de ski.",
-    "ctaProjects": "Voir les projets",
-    "ctaCv": "Voir le parcours"
-  },
   "intro": {
     "title": "À propos",
     "bio": "Je m'appelle Moris. Depuis octobre 2026, j'étudie l'informatique de gestion à la DHBW Stuttgart. J'effectue mes périodes en entreprise dans différents services de SV Informatik GmbH.",
-    "bio2": "Je skie depuis l'âge de deux ans. Aujourd'hui, je cours avec le Ski Team Seibelseckle dans la Ligue allemande de ski.",
+    "bio2": "Je skie depuis l'âge de deux ans.",
     "facts": {
       "study": "Études",
       "studyValue": "Informatique de gestion, DHBW Stuttgart",
@@ -35,13 +30,13 @@
   },
   "skiingSummary": {
     "title": "Ski de compétition",
-    "desc": "Je cours avec le Ski Team Seibelseckle. En 2025 et en 2026, nous avons terminé deuxièmes au classement par équipe de la Ligue allemande de ski.",
+    "desc": "Je cours pour le Ski Team Seibelseckle dans la Ligue allemande de ski. Nous avons fini deuxièmes en 2025 et en 2026.",
     "cta": "Voir le palmarès",
     "photoAlt": "Moris Kehl pendant une course de ski"
   },
   "codingSummary": {
     "title": "Logiciels",
-    "desc": "À l'école et en stage, j'ai créé un portail pour notre bal de fin d'études, un jeu d'énigmes pour des candidats et un outil d'analyse du blackjack par reconnaissance d'images.",
+    "desc": "J'ai créé le portail de billets de notre bal de fin d'études et, pendant un stage, un jeu d'énigmes pour des candidats. Vous pouvez essayer les deux ici.",
     "cta": "Voir les projets",
     "posts": "Publications sur LinkedIn",
     "prev": "Publication précédente",
@@ -50,16 +45,12 @@
   },
   "contact": {
     "title": "Contact",
-    "subtext": "Écrivez-moi un e-mail si vous avez une question sur un projet ou si vous souhaitez travailler avec moi.",
-    "location": "Lieu",
-    "locationValue": "Stuttgart, Allemagne",
-    "status": "Actuellement",
-    "statusValue": "Étudiant en alternance chez SV Informatik GmbH",
+    "subtext": "Écrivez-moi simplement un e-mail.",
     "profiles": "Profils"
   },
   "projects": {
     "title": "Projets",
-    "subtext": "Les aperçus sont interactifs et fonctionnent sur mon propre serveur.",
+    "subtext": "Les projets tournent sur mon serveur à la maison. Vous pouvez les essayer ici.",
     "open": "Ouvrir en plein écran",
     "source": "Voir le code source",
     "desktop": "Ordinateur",
@@ -89,7 +80,7 @@
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "Juin 2025",
-      "desc": "Jeu d'énigmes dans le navigateur, inspiré des escape games et créé pendant mon stage chez SSC-Services. Les candidats résolvent des problèmes logiques et déchiffrent des codes pour montrer leurs compétences techniques."
+      "desc": "Un escape game dans le navigateur, créé pendant mon stage chez SSC-Services. Les candidats résolvent des énigmes et déchiffrent des codes."
     }
   },
   "achievements": {
@@ -100,22 +91,22 @@
       "a2026": {
         "period": "2026",
         "title": "2e place, Ligue allemande de ski",
-        "desc": "Nous avons défendu la deuxième place au classement par équipe."
+        "desc": "Classement par équipe, comme l'année précédente."
       },
       "a2025": {
         "period": "2025",
         "title": "2e place, Ligue allemande de ski",
-        "desc": "Médaille d'argent au classement national par équipe."
+        "desc": "Classement par équipe."
       },
       "seibelseckle": {
         "period": "Depuis 2025",
         "title": "Ski Team Seibelseckle",
-        "desc": "Entraînements et compétitions avec l'équipe de la Forêt-Noire."
+        "desc": "Mon équipe de la Forêt-Noire."
       },
       "ssvNord": {
         "period": "2013 à 2025",
         "title": "District SSV Nord",
-        "desc": "Je m'y suis entraîné pendant plus de dix ans et j'y ai disputé mes premières courses."
+        "desc": "C'est ici que j'ai couru mes premières courses."
       }
     }
   },
@@ -173,12 +164,7 @@
     "skills": {
       "web": "Web",
       "backend": "Backend",
-      "tools": "Outils",
-      "soft": "Qualités personnelles",
-      "teamwork": "Travail d'équipe",
-      "discipline": "Discipline",
-      "problemSolving": "Résolution de problèmes",
-      "initiative": "Esprit d'initiative"
+      "tools": "Outils"
     }
   },
   "notFound": {

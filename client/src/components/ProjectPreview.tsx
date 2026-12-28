@@ -5,11 +5,18 @@ const WIDE = "(min-width: 1024px)";
 const SIZES = { desktop: [1280, 800], mobile: [390, 780] } as const;
 const MODES = ["desktop", "mobile"] as const;
 
-export default function ProjectPreview({ title, url, poster }: { title: string; url: string; poster: string }) {
+export default function ProjectPreview({
+  title,
+  url,
+  poster,
+}: {
+  title: string;
+  url: string;
+  poster: string;
+}) {
   const { t } = useTranslation();
   const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
   const [mode, setMode] = useState<(typeof MODES)[number]>("desktop");
-  const [loaded, setLoaded] = useState(false);
   const [stageSize, setStageSize] = useState([0, 0]);
   const stage = useRef<HTMLDivElement>(null);
   const label = t("projects.previewOf", { title });
@@ -18,10 +25,7 @@ export default function ProjectPreview({ title, url, poster }: { title: string; 
 
   useEffect(() => {
     const query = matchMedia(WIDE);
-    const update = () => {
-      setWide(query.matches);
-      setLoaded(false);
-    };
+    const update = () => setWide(query.matches);
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
@@ -29,7 +33,7 @@ export default function ProjectPreview({ title, url, poster }: { title: string; 
   useEffect(() => {
     if (!stage.current) return;
     const observer = new ResizeObserver(([entry]) =>
-      setStageSize([entry.contentRect.width, entry.contentRect.height]),
+      setStageSize([entry.contentRect.width, entry.contentRect.height])
     );
     observer.observe(stage.current);
     return () => observer.disconnect();
@@ -37,8 +41,19 @@ export default function ProjectPreview({ title, url, poster }: { title: string; 
 
   if (!wide) {
     return (
-      <a className="preview-poster" href={url} target="_blank" rel="noopener noreferrer">
-        <img src={`${poster}-mobile.webp`} width={390} height={780} alt={label} loading="lazy" />
+      <a
+        className="preview-poster"
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src={`${poster}-mobile.webp`}
+          width={390}
+          height={780}
+          alt={label}
+          loading="lazy"
+        />
       </a>
     );
   }
@@ -47,9 +62,18 @@ export default function ProjectPreview({ title, url, poster }: { title: string; 
     <div className="preview-frame">
       <div className="preview-bar">
         <span className="preview-address">{location.host + url}</span>
-        <div className="preview-switch" role="group" aria-label={t("projects.viewLabel")}>
-          {MODES.map((value) => (
-            <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)}>
+        <div
+          className="preview-switch"
+          role="group"
+          aria-label={t("projects.viewLabel")}
+        >
+          {MODES.map(value => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={mode === value}
+              onClick={() => setMode(value)}
+            >
               {t(`projects.${value}`)}
             </button>
           ))}
@@ -58,14 +82,20 @@ export default function ProjectPreview({ title, url, poster }: { title: string; 
       <div className="preview-stage" ref={stage}>
         <div
           className={`preview-screen preview-${mode}`}
-          style={{ "--scale": scale, ...(!loaded && { "--poster": `url(${poster}-${mode}.webp)` }) } as CSSProperties}
+          style={
+            {
+              "--scale": scale,
+              "--poster": `url(${poster}-${mode}.webp)`,
+            } as CSSProperties
+          }
         >
           <iframe
-            className={loaded ? "preview-loaded" : undefined}
             src={url}
             title={label}
             loading="lazy"
-            onLoad={() => setLoaded(true)}
+            onLoad={event =>
+              event.currentTarget.classList.add("preview-loaded")
+            }
           />
         </div>
       </div>

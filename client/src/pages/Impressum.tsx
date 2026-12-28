@@ -30,6 +30,10 @@ export default function Impressum() {
         <p>
           Die durch mich erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen meiner schriftlichen Zustimmung.
         </p>
+        <p>
+          Das Bergpanorama am Seitenende zeigt die Allgäuer Alpen von Sonthofen aus. Höhendaten:{" "}
+          <a className="text-link" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles von Mapzen und weiteren Quellen</a>.
+        </p>
       </main>
       <footer>
         <FooterBar />

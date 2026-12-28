@@ -12,15 +12,10 @@
     "themeDark": "Switch to dark theme",
     "language": "Language"
   },
-  "hero": {
-    "statement": "I study business informatics in a dual degree programme, build web applications and race on skis.",
-    "ctaProjects": "View projects",
-    "ctaCv": "View resume"
-  },
   "intro": {
     "title": "About me",
     "bio": "I'm Moris. Since October 2026 I have been studying business informatics at DHBW Stuttgart. I spend the practical phases of my degree in different departments at SV Informatik GmbH.",
-    "bio2": "I have been on skis since I was two. Today I race for Ski Team Seibelseckle in the German Ski League.",
+    "bio2": "I have been on skis since I was two.",
     "facts": {
       "study": "Degree",
       "studyValue": "Business informatics, DHBW Stuttgart",
@@ -35,13 +30,13 @@
   },
   "skiingSummary": {
     "title": "Ski racing",
-    "desc": "I race for Ski Team Seibelseckle. We finished second in the team standings of the German Ski League in both 2025 and 2026.",
+    "desc": "I race for Ski Team Seibelseckle in the German Ski League. We came second in 2025 and again in 2026.",
     "cta": "View results",
     "photoAlt": "Moris Kehl during a ski race"
   },
   "codingSummary": {
     "title": "Software",
-    "desc": "At school and during an internship I have built a portal for our graduation ball, a puzzle game for job applicants and a blackjack analysis tool that uses image recognition.",
+    "desc": "I built the ticket portal for our graduation ball, and a puzzle game for job applicants during an internship. You can try both here.",
     "cta": "View projects",
     "posts": "Posts on LinkedIn",
     "prev": "Previous post",
@@ -50,16 +45,12 @@
   },
   "contact": {
     "title": "Contact",
-    "subtext": "Send me an email if you have a question about a project or would like to work with me.",
-    "location": "Location",
-    "locationValue": "Stuttgart, Germany",
-    "status": "Currently",
-    "statusValue": "Dual student at SV Informatik GmbH",
+    "subtext": "Just send me an email.",
     "profiles": "Profiles"
   },
   "projects": {
     "title": "Projects",
-    "subtext": "You can use the previews directly. They run on my own server.",
+    "subtext": "The projects run on my server at home. You can try them right here.",
     "open": "Open full screen",
     "source": "View source code",
     "desktop": "Desktop",
@@ -89,7 +80,7 @@
     "schluesselerlebnis": {
       "title": "Schlüsselerlebnis",
       "date": "June 2025",
-      "desc": "Browser puzzle game modelled on an escape room, built during my internship at SSC-Services. Applicants solve logic tasks and decode messages to show their technical understanding."
+      "desc": "An escape room in the browser, built during my internship at SSC-Services. Applicants solve logic puzzles and crack codes."
     }
   },
   "achievements": {
@@ -100,22 +91,22 @@
       "a2026": {
         "period": "2026",
         "title": "2nd place, German Ski League",
-        "desc": "We defended second place in the team standings."
+        "desc": "Team standings, same as the year before."
       },
       "a2025": {
         "period": "2025",
         "title": "2nd place, German Ski League",
-        "desc": "Silver in the national team standings."
+        "desc": "Team standings."
       },
       "seibelseckle": {
         "period": "Since 2025",
         "title": "Ski Team Seibelseckle",
-        "desc": "Training and competitions with the team from the Black Forest."
+        "desc": "My team from the Black Forest."
       },
       "ssvNord": {
         "period": "2013 to 2025",
         "title": "SSV Nord district",
-        "desc": "I trained here for more than a decade and skied my first races."
+        "desc": "This is where I skied my first races."
       }
     }
   },
@@ -173,12 +164,7 @@
     "skills": {
       "web": "Web",
       "backend": "Backend",
-      "tools": "Tools",
-      "soft": "Personal",
-      "teamwork": "Teamwork",
-      "discipline": "Discipline",
-      "problemSolving": "Problem solving",
-      "initiative": "Initiative"
+      "tools": "Tools"
     }
   },
   "notFound": {

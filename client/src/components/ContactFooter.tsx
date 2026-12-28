@@ -38,14 +38,6 @@ export default function ContactFooter() {
         </div>
         <dl className="facts">
           <div>
-            <dt>{t("contact.status")}</dt>
-            <dd>{t("contact.statusValue")}</dd>
-          </div>
-          <div>
-            <dt>{t("contact.location")}</dt>
-            <dd>{t("contact.locationValue")}</dd>
-          </div>
-          <div>
             <dt>{t("contact.profiles")}</dt>
             <dd className="contact-profiles">
               {PROFILES.map(({ label, href, Icon }) => (
