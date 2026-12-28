@@ -3,20 +3,36 @@ import { useTheme } from "../contexts/ThemeContext";
 
 /*
  * The Allgäu Alps seen from Sonthofen, calculated from elevation data by scripts/skyline.py.
- * Drawn once in text characters like the mountain on the start page, without an animation loop.
+ * Only the hill in front is made up, because the valley there is flat.
+ * One ridge is drawn in text characters like the mountain on the start page, the others are solid.
+ * Drawn once per size, without an animation loop.
  */
 
 const CHARS = " .,:;~+=x%#";
-const CELL_W = 7;
-const CELL_H = 11;
+const TEXT_RIDGE = 2;
 const MIN_WIDTH = 1300; // narrow screens show a part of the panorama
 const FOCUS = 0.33; // that part is centred on the highest peaks
+const COLUMNS = 190; // characters across the panorama, so they grow with very wide pages
 
-// Ridge colours from near to far. The nearest one continues in .footer-bar.
+// From near to far. The nearest one is --ridge-near, the colour of the footer.
 const COLORS = {
-  dark: { ridges: ["#0f161e", "#1a2c40", "#2a4763", "#40688f"], glyph: "238,243,248", strength: 0.6 },
-  light: { ridges: ["#ffffff", "#dde9f1", "#c0d7e7", "#a4c6de"], glyph: "23,33,44", strength: 0.62 },
+  dark: {
+    ridges: ["#0f161e", "#16263a", "#1f3650", "#345a80", "#4c7aa8"],
+    glyph: "238,243,248",
+    faintest: 0.18,
+  },
+  light: {
+    ridges: ["#ffffff", "#dbe8f1", "#c2d8e9", "#a6c5de", "#8fb8da"],
+    glyph: "23,33,44",
+    faintest: 0.3,
+  },
 };
+
+// The same place always gets the same value, so the characters stay put when resizing
+const noise = (x: number, y: number) =>
+  Math.abs(
+    Math.sin(Math.round(x) * 12.9898 + Math.round(y) * 78.233) * 43758.5453
+  ) % 1;
 
 export default function MountainRange() {
   const { theme } = useTheme();
@@ -27,61 +43,74 @@ export default function MountainRange() {
     let observer: ResizeObserver | undefined;
     let removed = false;
 
-    import("../assets/skyline.json").then(({ default: { ridges, shade } }) => {
-      if (removed) return;
-      const draw = () => {
-        const { clientWidth: w, clientHeight: h } = canvas;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        const ctx = canvas.getContext("2d")!;
-        ctx.scale(dpr, dpr);
+    import("../assets/skyline.json")
+      .then(({ default: { ridges, shade } }) => {
+        if (removed) return;
 
-        const { ridges: colors, glyph, strength } = COLORS[theme];
-        const full = Math.max(w, MIN_WIDTH);
-        const left = Math.min(Math.max(full * FOCUS - w / 2, 0), full - w);
-        const points = ridges[0].length - 1;
-        const column = (x: number) => ((x + left) / full) * points;
-        const ridgeY = (ridge: number[], x: number) => {
-          const at = column(x);
-          const i = Math.min(Math.floor(at), points - 1);
-          return h - ((ridge[i] + (ridge[i + 1] - ridge[i]) * (at - i)) / 1000) * h;
+        const draw = () => {
+          const { clientWidth: w, clientHeight: h } = canvas;
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext("2d")!;
+          ctx.scale(canvas.width / w, canvas.height / h);
+
+          const full = Math.max(w, MIN_WIDTH);
+          const left = Math.min(Math.max(full * FOCUS - w / 2, 0), full - w);
+          const step = full / (ridges[0].length - 1);
+          const { ridges: colors, glyph, faintest } = COLORS[theme];
+
+          const drawText = (ridge: number[]) => {
+            const cell = full / COLUMNS;
+            const line = cell * 1.55;
+            ctx.font = `${cell * 1.3}px monospace`;
+            ctx.textBaseline = "top";
+            for (let y = 0; y < h; y += line) {
+              const row = shade[Math.floor((y / h) * shade.length)];
+              for (let x = -(left % cell); x < w; x += cell) {
+                const at = Math.min(
+                  Math.round((x + left + cell / 2) / step),
+                  ridge.length - 1
+                );
+                // Whole characters only, so the edge of the ridge stays smooth
+                if (h - (ridge[at] / 1000) * h > y - line * 0.2) continue;
+                const lit = Number(row[at]) / 9;
+                const ink = theme === "light" ? 1 - lit : lit; // light slopes are snow
+                const char =
+                  CHARS[1 + Math.floor(ink * 8 + noise(x + left, y) * 1.9)];
+                ctx.fillStyle = `rgba(${glyph},${(faintest + ink * 0.45).toFixed(2)})`;
+                ctx.fillText(char, x, y);
+              }
+            }
+          };
+
+          for (let n = ridges.length - 1; n >= 0; n--) {
+            const ridge = ridges[n];
+            const y = (i: number) => h - (ridge[i] / 1000) * h;
+            ctx.fillStyle = colors[n];
+            ctx.beginPath();
+            ctx.moveTo(-left, h + 1);
+            ctx.lineTo(-left, y(0));
+            for (let i = 0; i < ridge.length - 1; i++) {
+              const x = i * step - left;
+              ctx.quadraticCurveTo(
+                x,
+                y(i),
+                x + step / 2,
+                (y(i) + y(i + 1)) / 2
+              );
+            }
+            ctx.lineTo(full - left, y(ridge.length - 1));
+            ctx.lineTo(full - left, h + 1);
+            ctx.fill();
+            if (n === TEXT_RIDGE) drawText(ridge);
+          }
         };
 
-        for (let n = ridges.length - 1; n >= 0; n--) {
-          ctx.fillStyle = colors[n];
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-          for (let x = 0; x <= w; x += 2) ctx.lineTo(x, ridgeY(ridges[n], x));
-          ctx.lineTo(w, h);
-          ctx.fill();
-        }
-
-        // Haze in the valley, so the range ends softly in the footer
-        const haze = ctx.createLinearGradient(0, h * 0.68, 0, h);
-        haze.addColorStop(0, `${colors[0]}00`);
-        haze.addColorStop(1, colors[0]);
-        ctx.fillStyle = haze;
-        ctx.fillRect(0, h * 0.68, w, h);
-
-        ctx.font = "9px monospace";
-        ctx.textBaseline = "top";
-        for (let y = 0; y < h; y += CELL_H) {
-          const row = shade[Math.min(Math.floor(((y + CELL_H / 2) / h) * shade.length), shade.length - 1)];
-          const fade = Math.min(1, ((h - y) / h) * 2.2); // runs out into the footer
-          for (let x = 0; x < w; x += CELL_W) {
-            if (ridges.every((ridge) => ridgeY(ridge, x) > y)) continue;
-            const lit = Number(row[Math.round(column(x))]) / 9;
-            const ink = theme === "light" ? 1 - lit : lit; // light slopes are snow
-            const char = CHARS[Math.min(CHARS.length - 1, Math.floor(ink * 9 + Math.random() * 2))];
-            ctx.fillStyle = `rgba(${glyph},${((0.12 + ink * 0.88) * strength * fade).toFixed(2)})`;
-            ctx.fillText(char, x, y);
-          }
-        }
-      };
-      observer = new ResizeObserver(draw);
-      observer.observe(canvas);
-    });
+        observer = new ResizeObserver(draw);
+        observer.observe(canvas);
+      })
+      .catch(() => {}); // only decoration, the footer works without it
 
     return () => {
       removed = true;

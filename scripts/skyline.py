@@ -11,7 +11,9 @@ from PIL import Image
 ZOOM, WORLD = 11, 2**11 * 256
 LAT, LON, ABOVE_GROUND = 47.555, 10.27, 150
 AZIMUTH = np.radians(np.linspace(138, 232, 400))
-BANDS = [3000, 8000, 15000, 24000, 42000]  # distances in m, one ridge line per band
+BANDS = [3500, 8000, 15000, 24000, 42000]  # distances in m, one ridge line per band
+ROUNDING = [6, 4, 9, 3]  # how far each ridge is smoothed, from near to far
+TEXT = 1  # the band drawn in characters
 ROWS, TOP = 64, 0.0925  # rows of the shading, slope of the highest row
 SUN = np.array([-0.62, 0.42, 0.66])  # east, north, up
 
@@ -58,20 +60,39 @@ drop = distance**2 * 0.87 / 12742000  # curvature of the earth and refraction
 slope = (sample(height, x, y) - eye - drop) / distance
 lit = sample(light, x, y)
 
-ridges = [slope[(distance[:, 0] >= a) & (distance[:, 0] < b)].max(0).clip(0) for a, b in zip(BANDS, BANDS[1:])]
-seen = np.maximum.accumulate(slope, 0)
+
+
+def rounded(ridge, sigma):
+    k = np.arange(-60, 61)
+    k = np.exp(-(k**2) / (2 * sigma**2))
+    return np.convolve(np.pad(ridge, 60, "edge"), k / k.sum(), "valid")
+
+
+def band(n):
+    return (distance[:, 0] >= BANDS[n]) & (distance[:, 0] < BANDS[n + 1])
+
+
+ridges = [rounded(slope[band(n)].max(0).clip(0) / TOP, sigma) for n, sigma in enumerate(ROUNDING)]
+# The valley in front is flat, so the hill that leads into the footer is the only one made up
+x = np.linspace(0, 1, len(AZIMUTH))
+ridges.insert(0, 0.2 + 0.075 * np.sin(2 * np.pi * (3.1 * x + 0.05)) + 0.035 * np.sin(2 * np.pi * (5.3 * x + 0.4)))
+# Here the second ridge would only peek over the hill as a thin sliver
+ridges[1][80:112] = np.minimum(ridges[1][80:112], ridges[0][80:112] - 0.015)
+
+text_slope, text_light = slope[band(TEXT)], lit[band(TEXT)]
+seen = np.maximum.accumulate(text_slope, 0)
 shade = []
 for row in range(ROWS):  # the first point along each line of sight that reaches the row
     reach = seen >= TOP * (1 - (row + 0.5) / ROWS)
-    first = reach.argmax(0)
-    shade.append(np.where(reach.any(0), lit[first, np.arange(len(AZIMUTH))], np.nan))
+    first = np.where(reach.any(0), reach.argmax(0), seen.argmax(0))  # above the peak: its light
+    shade.append(text_light[first, np.arange(len(AZIMUTH))])
 shade = np.array(shade)
-low, high = np.nanpercentile(shade, [3, 97])
-digits = np.nan_to_num(((shade - low) / (high - low)).clip(0, 1) * 9).round().astype(int)
+low, high = np.percentile(shade, [3, 97])
+digits = (((shade - low) / (high - low)).clip(0, 1) * 9).round().astype(int)
 
 json.dump(
     {
-        "ridges": [(r / TOP * 1000).round().astype(int).tolist() for r in ridges],
+        "ridges": [(r * 1000).round().astype(int).tolist() for r in ridges],
         "shade": ["".join(map(str, row)) for row in digits],
     },
     open(sys.argv[1], "w"),

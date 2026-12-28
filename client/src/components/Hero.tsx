@@ -2,7 +2,10 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { useTheme } from "../contexts/ThemeContext";
 
 // Three.js is large, so the text does not wait for it
-const AsciiMountain = lazy(() => import("./AsciiMountain"));
+// After a new release the old file is gone; the page then stays without the mountain
+const AsciiMountain = lazy(() =>
+  import("./AsciiMountain").catch(() => ({ default: () => <></> }))
+);
 
 const NAME = "Moris Kehl";
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$_-";

@@ -391,7 +391,8 @@
 .sky {
   display: flex;
   align-items: flex-end;
-  height: clamp(22rem, 62svh, 36rem);
+  /* Grows with very wide or zoomed out pages, so the peaks never look flat. */
+  height: max(clamp(22rem, 62svh, 36rem), 26vw);
   overflow: clip;
   background: linear-gradient(var(--bg), var(--sky-high) 38%, var(--sky-low) 82%);
 }
@@ -419,6 +420,7 @@
 
 .footer-bar {
   position: relative;
+  margin-top: -1px; /* no hairline between the two at fractional zoom levels */
   background: var(--ridge-near);
   color: var(--text-muted);
   font-size: 0.9375rem;
@@ -437,6 +439,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
+}
+
+@media (max-width: 359px) {
+  .footer-links {
+    column-gap: 0.625rem;
+  }
 }
 
 .footer-links a {
