@@ -32,10 +32,9 @@ SOFTWARE.
 
 The slope (`scene.ts`, `scene-icons.ts`) is a 2D canvas.
 
-- The tree and the finish flag are `tree-evergreen` and `flag-checkered` (fill weight) from
-  [Phosphor Icons](https://github.com/phosphor-icons/core); only these two SVG paths are in the code.
+- The finish flag is `flag-checkered` (fill weight) from
+  [Phosphor Icons](https://github.com/phosphor-icons/core); only this SVG path is in the code.
   The skier figure is drawn after the proportions of `person-simple-ski` from the same set.
-- [alea](https://github.com/coverslide/node-alea) (MIT) seeds the tree placement.
 
 ```
 MIT License

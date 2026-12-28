@@ -2,15 +2,7 @@
  * The slope on a 2D canvas, seen from below and above at 60 degrees: the skier comes towards the
  * camera, which never turns. Downhill (sim +y) is down on screen. Icons and the skier figure are in scene-icons.ts.
  */
-import alea from "alea";
-import {
-  drawPanel,
-  drawPole,
-  drawSkier,
-  FLAG,
-  TREE,
-  type Pose,
-} from "./scene-icons";
+import { drawPanel, drawPole, drawSkier, FLAG, type Pose } from "./scene-icons";
 import { EVENT, type Course, type Disc, type State } from "./sim";
 
 type Theme = "dark" | "light";
@@ -18,11 +10,10 @@ type Theme = "dark" | "light";
 const TILT = Math.sin(Math.PI / 3); // ground distances shortened by the 60 degree view
 const SKIER_Y = 0.38; // from the top: the rest of the height shows what is coming
 const NEARER = 0.24; // the lower edge is this much closer to the camera than the skier
-const AHEAD = { sl: 17, gs: 31 }; // metres visible ahead, before the speed zoom
+const AHEAD = { sl: 17, gs: 36 }; // metres visible ahead, before the speed zoom
 const POINTS = 220; // track samples
 const STEP = 0.4; // metres between them
 const DOTS = 120;
-const MARKS = [".", ",", ":", "~"]; // characters of the site's mountain
 // race red and blue; on the dark snow both keep more than 4:1 contrast
 const GATE = { dark: ["#f0413a", "#4d86e8"], light: ["#d8352a", "#1b479c"] };
 
@@ -30,20 +21,12 @@ const damp = (from: number, to: number, rate: number, dt: number) =>
   to + (from - to) * Math.exp(-rate * dt);
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
-/** repeatable pseudo random for a snow cell */
-const hash = (i: number, j: number) => {
-  let h = Math.imul(i, 374761393) + Math.imul(j, 668265263);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-};
-
 export async function createScene(
   canvas: HTMLCanvasElement,
   first: Course,
   opts: { theme: Theme; reducedMotion: boolean; discipline: Disc }
 ) {
   const g = canvas.getContext("2d")!;
-  const treePath = new Path2D(TREE);
   const flagPath = new Path2D(FLAG);
 
   let course = first;
@@ -53,7 +36,6 @@ export async function createScene(
   let ink = "";
   let red = "";
   let blue = "";
-  let wood = ""; // trees: the line colour stepped back towards the snow, solid so they do not add up
 
   let W = 0;
   let H = 0;
@@ -77,7 +59,6 @@ export async function createScene(
   const pose: Pose = { theta: 0, lean: 0, crouch: 0.2 };
   let hitAt = new Float32Array(0);
   let half = 0; // half width of the set course, from its gates
-  let trees = new Float32Array(0); // x, y, size; far ones first
   const track = new Float32Array(POINTS * 4); // left x, y, right x, y
   let samples = 0;
   let trackY = 0;
@@ -99,15 +80,6 @@ export async function createScene(
       css.getPropertyValue("--text").trim() ||
       (theme === "dark" ? "#eef3f8" : "#17212c");
     [red, blue] = GATE[theme];
-    // the canvas resolves any CSS colour to #rrggbb, then mix
-    const rgb = (colour: string) => {
-      g.fillStyle = colour;
-      return parseInt(String(g.fillStyle).slice(1), 16);
-    };
-    const a = rgb(snow);
-    const b = rgb(ink);
-    const k = theme === "dark" ? 0.2 : 0.36;
-    wood = `rgb(${[16, 8, 0].map(n => Math.round(((a >> n) & 255) * (1 - k) + ((b >> n) & 255) * k)).join(",")})`;
   }
 
   function reset() {
@@ -126,20 +98,6 @@ export async function createScene(
     const middle = (y: number) =>
       next.center[clamp(Math.round(y), 0, next.center.length - 1)];
     half = Math.max(...next.gates.map(it => Math.abs(it.outer - middle(it.y))));
-    const edge = half * 1.3; // where the trees begin
-    const random = alea(`trees-${d}`);
-    const list: number[] = [];
-    for (let y = -40; y < next.finishY + 90; y += 3.4) {
-      for (const side of [-1, 1]) {
-        if (random() > 0.3) continue;
-        list.push(
-          middle(y) + side * (edge + random() ** 2 * 9),
-          y + random() * 2,
-          0.7 + random() * 0.6
-        );
-      }
-    }
-    trees = new Float32Array(list);
     reset();
   }
 
@@ -189,37 +147,6 @@ export async function createScene(
         0.35 + Math.random() * 0.3,
         colour
       );
-    }
-  }
-
-  function ground(yMin: number, yMax: number) {
-    // a few characters fixed to the snow, denser towards the edges: they stream past and give the speed
-    const cell = disc === "sl" ? 3.5 : 6;
-    g.fillStyle = ink;
-    g.font = `${Math.round(unit * 0.24)}px ui-monospace, Menlo, monospace`;
-    g.textAlign = "center";
-    const half = (W / 2 / ppm) * 1.4;
-    for (let j = Math.floor(yMin / cell); j * cell < yMax; j++) {
-      for (
-        let i = Math.floor((camX - half) / cell);
-        i * cell < camX + half;
-        i++
-      ) {
-        const r = hash(i, j);
-        const x = (i + hash(j, i)) * cell;
-        const y = (j + hash(i + 7, j)) * cell;
-        const edge =
-          Math.abs(
-            x - course.center[clamp(Math.round(y), 0, course.center.length - 1)]
-          ) > half;
-        if (r > (edge ? 0.6 : 0.2)) continue;
-        g.globalAlpha = edge ? 0.34 : 0.22;
-        g.fillText(
-          MARKS[Math.floor(hash(i, j + 3) * MARKS.length)],
-          sx(x, y),
-          sy(y)
-        );
-      }
     }
   }
 
@@ -372,18 +299,6 @@ export async function createScene(
     icon(flagPath, sx(mid + wide + cell * 2, fy), sy(fy), size);
   }
 
-  function forest(yMin: number, yMax: number) {
-    g.fillStyle = wood;
-    g.globalAlpha = 1;
-    for (let i = 0; i < trees.length; i += 3) {
-      const y = trees[i + 1];
-      if (y > yMax || y < yMin) continue;
-      const size = unit * 1.35 * trees[i + 2] * depth(y);
-      const x = sx(trees[i], y);
-      if (x > -size && x < W + size) icon(treePath, x, sy(y), size);
-    }
-  }
-
   function particles(dt: number) {
     const drag = Math.exp(-3 * dt);
     for (let i = 0; i < DOTS; i++) {
@@ -490,11 +405,9 @@ export async function createScene(
 
     const yMin = y - ahead * 1.5;
     const yMax = y + ahead * 1.5;
-    ground(yMin, yMax);
     guide(yMin, yMax);
     tracks(x, y, theta, cur.load);
     startAndFinish(yMin, yMax);
-    forest(yMin, y);
 
     // from far to near: what he has passed, then the skier, then the coming gates
     const gates = course.gates;
@@ -527,7 +440,6 @@ export async function createScene(
     drawSkier(g, sx(x, y), sy(y), unit, pose, ink, snow);
 
     for (; i < gates.length && gates[i].y < yMax; i++) gate(i, cur.gate);
-    forest(y, yMax);
   }
 
   colours();
@@ -567,7 +479,6 @@ export async function createScene(
       cancelAnimationFrame(themeFrame);
       lastPrev = lastCur = null;
       samples = 0;
-      trees = new Float32Array(0);
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, canvas.width, canvas.height);
     },

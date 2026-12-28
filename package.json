@@ -14,7 +14,6 @@
   "dependencies": {
     "@fontsource/barlow": "^5.2.8",
     "@fontsource/barlow-semi-condensed": "^5.2.8",
-    "alea": "1.0.1",
     "express": "^4.21.2",
     "i18next": "^26.0.1",
     "i18next-browser-languagedetector": "^8.2.1",

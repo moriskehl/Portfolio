@@ -3,7 +3,8 @@ import type { Disc } from "./sim";
 
 export type Best = { time: number; splits: number[] };
 
-const key = (disc: Disc) => `ski-best-${disc}`;
+// the number goes up when a course changes, old times do not compare
+const key = (disc: Disc) => `ski-best-2-${disc}`;
 const valid = (n: unknown): n is number =>
   typeof n === "number" && Number.isFinite(n) && n > 0;
 

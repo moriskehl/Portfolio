@@ -50,7 +50,7 @@ function ride(
 const same = (i: Input) => i;
 for (const [disc, min, max, gateMin, gateMax] of [
   ["sl", 37, 44, 38, 46],
-  ["gs", 55, 66, 32, 42],
+  ["gs", 55, 66, 28, 36],
 ] as const) {
   const good = ride(disc, same, true);
   const noBoost = ride(disc, same, true, { ...TUNING, boost: 0 });
@@ -83,7 +83,7 @@ for (const [disc, min, max, gateMin, gateMax] of [
   assert.ok(noBoost.time > good.time, `${disc}: exit boost is faster`);
   assert.ok(noGlide.time > good.time, `${disc}: Schuss into turns is faster`);
   const gain = neither.time - good.time;
-  assert.ok(gain >= 1 && gain <= 2.5, `${disc}: both together gain ${gain}`);
+  assert.ok(gain >= 1 && gain <= 3, `${disc}: both together gain ${gain}`);
   assert.deepEqual(
     ride(disc, same, true),
     good,

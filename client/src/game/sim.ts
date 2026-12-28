@@ -8,7 +8,7 @@
  */
 
 export const DT = 1 / 120;
-export const BRUSH = { sl: 0.8, gs: 1 }; // how far the skier may be on the wrong side of a pole
+export const BRUSH = { sl: 0.9, gs: 1 }; // how far the skier may be on the wrong side of a pole
 const THETA_MAX = (75 * Math.PI) / 180;
 const SOFT = 0.5; // rad before the limit where a turn starts to ease off
 
@@ -16,18 +16,18 @@ export type Disc = "sl" | "gs";
 export type Input = { dir: -1 | 0 | 1; schuss: boolean };
 
 export const TUNING = {
-  authority: { sl: 22, gs: 22 }, // turn radius is (v² + v0²) / authority
+  authority: { sl: 42, gs: 48 }, // turn radius is (v² + v0²) / authority
   lowSpeed: 3, // v0, where the angular response peaks
   pivot: 1.15, // a fresh edge turns this much tighter ...
   carve: 0.9, // ... than a carve that has built up
   carveBuild: 1.5,
   carveRelease: 3,
-  response: { sl: 10, gs: 5.5 }, // edge pressure per second, 1 / time constant
+  response: { sl: 15, gs: 7 }, // edge pressure per second, 1 / time constant
   releaseBoost: 1.8, // letting go is faster than setting the edge
-  aid: 0.3, // turning towards the ideal line grips this much more, away from it less
-  schussRadius: 1.9,
+  aid: 0.45, // turning towards the ideal line grips this much more, away from it less
+  schussRadius: { sl: 2.8, gs: 2.4 },
   tuckTau: 0.4, // Schuss alone brings the skis to the fall line
-  gravity: { sl: 2.6, gs: 3.1 }, // along the fall line, m/s²
+  gravity: { sl: 2.2, gs: 3.1 }, // along the fall line, m/s²
   drag: { sl: 0.017, gs: 0.0068 },
   tuckDrag: 0.75, // share of the drag left in Schuss (SnowGlider TUCK_DRAG_FACTOR)
   tuckPush: 0.7, // m/s² from Schuss
@@ -91,16 +91,16 @@ const COURSES: Record<Disc, Section[]> = {
     ["normal", 2, -0.5],
   ],
   gs: [
-    ["normal", 5],
-    ["wide", 3, 1.8],
-    ["normal", 2],
+    ["normal", 4],
+    ["wide", 2, 2.7],
+    ["normal", 1],
     ["double", 1],
     ["wide", 2, -1.8],
     ["vertical", 2],
-    ["normal", 3, -1.5],
+    ["normal", 2, -2.2],
     ["double", 1],
     ["vertical", 3],
-    ["wide", 3, 1.5],
+    ["wide", 2, 2.2],
     ["normal", 2, 1],
     ["vertical", 4],
     ["normal", 2, -1],
@@ -110,22 +110,22 @@ const COURSES: Record<Disc, Section[]> = {
 // dy: distance to the gate before, amp: how far the line swings from the middle
 const SHAPE = {
   sl: {
-    clear: 1.4,
+    clear: 1.2,
     width: 5,
-    normal: { dy: 11.2, amp: 2.2 },
-    wide: { dy: 13, amp: 3.5 },
-    vertical: { dy: 6.6, amp: 0.7 },
-    double: { dy: 11.5, amp: 1.84, pair: 8, bulge: 0.9 },
+    normal: { dy: 8.6, amp: 2.4 },
+    wide: { dy: 9.9, amp: 3 },
+    vertical: { dy: 5.6, amp: 0.7 },
+    double: { dy: 9, amp: 2.05, pair: 6.2, bulge: 0.9 },
     first: 14,
     run: 14,
   },
   gs: {
     clear: 2.2,
     width: 8,
-    normal: { dy: 30, amp: 5 },
-    wide: { dy: 34, amp: 7 },
+    normal: { dy: 30, amp: 8.5 },
+    wide: { dy: 34, amp: 10.6 },
     vertical: { dy: 19, amp: 1.7 },
-    double: { dy: 30, amp: 4.4, pair: 20, bulge: 2 },
+    double: { dy: 30, amp: 7.5, pair: 20, bulge: 2 },
     first: 35,
     run: 35,
   },
@@ -335,7 +335,7 @@ function step(run: Run, input: Input, T: Tuning) {
     const ahead = refX(course.ref, s.y + v * 0.5) - s.x - v * 0.5 * theta;
     const wanted = Math.max(-1, Math.min(1, (ahead * s.edge) / 0.8));
     authority *= 1 + T.aid * wanted;
-    if (schuss) authority /= T.schussRadius;
+    if (schuss) authority /= T.schussRadius[disc];
     const rate = (authority * v) / (v * v + T.lowSpeed * T.lowSpeed);
     const room = Math.max(0, THETA_MAX - Math.sign(s.edge) * theta);
     theta +=
