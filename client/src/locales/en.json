@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "projects": "Projects",
-    "achievements": "Results",
+    "achievements": "Sport",
     "cv": "Resume",
     "contact": "Contact",
     "impressum": "Legal notice",
@@ -108,7 +108,10 @@
         "title": "SSV Nord district",
         "desc": "This is where I skied my first races."
       }
-    }
+    },
+    "play": "Play",
+    "playError": "The game could not be loaded.",
+    "reload": "Reload"
   },
   "resume": {
     "title": "Resume",

@@ -2,7 +2,7 @@
   "nav": {
     "home": "Accueil",
     "projects": "Projets",
-    "achievements": "Palmarès",
+    "achievements": "Sport",
     "cv": "Parcours",
     "contact": "Contact",
     "impressum": "Mentions légales",
@@ -108,7 +108,10 @@
         "title": "District SSV Nord",
         "desc": "C'est ici que j'ai couru mes premières courses."
       }
-    }
+    },
+    "play": "Jouer",
+    "playError": "Le jeu n'a pas pu être chargé.",
+    "reload": "Recharger"
   },
   "resume": {
     "title": "Parcours",

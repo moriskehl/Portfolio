@@ -263,6 +263,36 @@
 
 /* Achievements */
 
+.results-play {
+  margin-top: 1.5rem;
+}
+
+/* The game folds open between the lead and the list. */
+.results-game {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.results-game > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.results-game[data-open] {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .results-game {
+    transition: grid-template-rows 300ms var(--ease-out);
+  }
+}
+
+.results-game-error {
+  padding-top: 1.5rem;
+}
+
 .results-list {
   margin-top: 4rem;
 }
@@ -425,7 +455,11 @@
   /* Grows with very wide or zoomed out pages, so the peaks never look flat. */
   height: max(clamp(22rem, 62svh, 36rem), 26vw);
   overflow: clip;
-  background: linear-gradient(var(--bg), var(--sky-high) 38%, var(--sky-low) 82%);
+  background: linear-gradient(
+    var(--bg),
+    var(--sky-high) 38%,
+    var(--sky-low) 82%
+  );
 }
 
 .sky canvas {

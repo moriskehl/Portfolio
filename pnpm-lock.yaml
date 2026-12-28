@@ -14,6 +14,9 @@ importers:
       '@fontsource/barlow-semi-condensed':
         specifier: ^5.2.8
         version: 5.3.1
+      alea:
+        specifier: 1.0.1
+        version: 1.0.1
       express:
         specifier: ^4.21.2
         version: 4.21.2
@@ -35,9 +38,15 @@ importers:
       react-i18next:
         specifier: ^17.0.1
         version: 17.1.13(i18next@26.7.2(typescript@5.6.3))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(typescript@5.6.3)
+      screenfull:
+        specifier: 6.0.2
+        version: 6.0.2
       three:
         specifier: ^0.183.2
         version: 0.183.2
+      tinykeys:
+        specifier: 4.0.1
+        version: 4.0.1
       wouter:
         specifier: ^3.3.5
         version: 3.7.1(react@19.2.1)
@@ -640,6 +649,9 @@ packages:
     resolution: {integrity: sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==}
     engines: {node: '>= 0.6'}
 
+  alea@1.0.1:
+    resolution: {integrity: sha512-QU+wv+ziDXaMxRdsQg/aH7sVfWdhKps5YP97IIwFkHCsbDZA3k87JXoZ5/iuemf4ntytzIWeScrRpae8+lDrXA==}
+
   array-flatten@1.1.1:
     resolution: {integrity: sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==}
 
@@ -1119,6 +1131,10 @@ packages:
   scheduler@0.27.0:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
 
+  screenfull@6.0.2:
+    resolution: {integrity: sha512-AQdy8s4WhNvUZ6P8F6PB21tSPIYKniic+Ogx0AacBMjKP1GUHN2E9URxQHtCusiwxudnCKkdy4GrHXPPJSkCCw==}
+    engines: {node: ^14.13.1 || >=16.0.0}
+
   semver@6.3.1:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
@@ -1175,6 +1191,10 @@ packages:
   tinyglobby@0.2.15:
     resolution: {integrity: sha512-j2Zq4NyQYG5XMST4cbs02Ak8iJUdxRM0XI5QyxXuZOzKOINmWurp3smXu3y5wDcJrptwpSjgXHzIQxR0omXljQ==}
     engines: {node: '>=12.0.0'}
+
+  tinykeys@4.0.1:
+    resolution: {integrity: sha512-rClxhLQl+I5UMB5Ny7sfnZqDNa51u7h7h4gJV2UWslwADHEw75IuVPCnWrpO/otM7jHrHpwcZdRHd+//SiI55A==}
+    engines: {node: '>=22'}
 
   toidentifier@1.0.1:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
@@ -1750,6 +1770,8 @@ snapshots:
       mime-types: 2.1.35
       negotiator: 0.6.3
 
+  alea@1.0.1: {}
+
   array-flatten@1.1.1: {}
 
   baseline-browser-mapping@2.8.13: {}
@@ -2209,6 +2231,8 @@ snapshots:
 
   scheduler@0.27.0: {}
 
+  screenfull@6.0.2: {}
+
   semver@6.3.1: {}
 
   send@0.19.0:
@@ -2290,6 +2314,8 @@ snapshots:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.3)
       picomatch: 4.0.3
+
+  tinykeys@4.0.1: {}
 
   toidentifier@1.0.1: {}
 

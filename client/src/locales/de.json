@@ -2,7 +2,7 @@
   "nav": {
     "home": "Startseite",
     "projects": "Projekte",
-    "achievements": "Erfolge",
+    "achievements": "Sport",
     "cv": "Werdegang",
     "contact": "Kontakt",
     "impressum": "Impressum",
@@ -108,7 +108,10 @@
         "title": "Bezirk SSV Nord",
         "desc": "Hier bin ich meine ersten Rennen gefahren."
       }
-    }
+    },
+    "play": "Spielen",
+    "playError": "Das Spiel konnte nicht geladen werden.",
+    "reload": "Neu laden"
   },
   "resume": {
     "title": "Werdegang",
